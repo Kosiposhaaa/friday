@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Пятница Browser Bridge",
+  "version": "1.6.0",
+  "description": "Локальный мост для ИИ-ассистента Пятница: управление вкладками, DOM, AXTree/CDP и видеоплеерами (включая iframe).",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab",
+    "alarms",
+    "debugger"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}

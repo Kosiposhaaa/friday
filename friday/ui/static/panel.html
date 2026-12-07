@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--__INITIAL_APPEARANCE__-->
+<title>Пятница</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/layout.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/sections.css">
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="grid-lines"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="vignette"></div>
+</div>
+
+<div id="winTitlebar" class="win-titlebar">
+  <div class="win-left">
+    <button id="btnToggleSidebar" class="win-icon-btn" type="button" title="Свернуть/раскрыть меню (Ctrl+B)" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <div class="win-drag pywebview-drag-region" ondblclick="winToggleMax()">
+      <span class="win-dot"></span>
+      <span class="win-brand-label" data-brand-name>Пятница</span>
+    </div>
+  </div>
+  <div class="win-controls">
+    <button class="win-icon-btn" type="button" title="Новый чат" onclick="clearFeed(true); showTab('live');">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    </button>
+    <button class="win-icon-btn" type="button" title="Поиск настроек и файлов (Ctrl+K)" onclick="openCommandPalette()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+    <button id="btnWinPin" class="win-icon-btn win-pin-only" type="button" title="Поверх всех окон" onclick="togglePinWindow()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+    </button>
+    <button class="win-btn" type="button" title="Свернуть" onclick="winMinimize()">&#8722;</button>
+    <button class="win-btn" type="button" title="Развернуть" onclick="winToggleMax()">&#9633;</button>
+    <button class="win-btn close" type="button" title="Закрыть" onclick="winClose()">&#10005;</button>
+  </div>
+</div>
+
+<div class="win-resize win-resize-n" data-edge="n" onmousedown="winStartResize('n')"></div>
+<div class="win-resize win-resize-s" data-edge="s" onmousedown="winStartResize('s')"></div>
+<div class="win-resize win-resize-w" data-edge="w" onmousedown="winStartResize('w')"></div>
+<div class="win-resize win-resize-e" data-edge="e" onmousedown="winStartResize('e')"></div>
+<div class="win-resize win-resize-nw" data-edge="nw" onmousedown="winStartResize('nw')"></div>
+<div class="win-resize win-resize-ne" data-edge="ne" onmousedown="winStartResize('ne')"></div>
+<div class="win-resize win-resize-sw" data-edge="sw" onmousedown="winStartResize('sw')"></div>
+<div class="win-resize win-resize-se" data-edge="se" onmousedown="winStartResize('se')"></div>
+
+<div id="sidebarBackdrop" class="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+      </div>
+      <div class="brand-meta">
+        <div class="brand-title"><h1 data-brand-name>Пятница</h1><span class="brand-ver">AI</span></div>
+      </div>
+    </div>
+
+    <button class="btn-new-chat" type="button" onclick="clearFeed(true); showTab('live');">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+      <span>Новый чат</span>
+    </button>
+
+    <nav class="nav" aria-label="Разделы панели">
+      <button class="nav-btn active" type="button" data-tab="live" onclick="showTab('live',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Чат</span><span id="liveUnreadBadge" class="nav-badge">0</span>
+      </button>
+
+      <details class="nav-settings" open>
+        <summary class="nav-settings-toggle">
+          <span>Настройки</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="nav-settings-list">
+          <button class="nav-btn" type="button" data-tab="voice" onclick="showTab('voice',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span>Голос</span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="brain" onclick="showTab('brain',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+            <span>Интеллект</span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="telegram" onclick="showTab('telegram',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span>Telegram</span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="apps" onclick="showTab('apps',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            <span>ПК и сервисы</span>
+          </button>
+          <button class="nav-btn" type="button" data-tab="health" onclick="showTab('health',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Система</span>
+          </button>
+        </div>
+      </details>
+    </nav>
+
+    <div class="sidebar-foot-clean">
+      <button type="button" class="sidebar-status-btn" onclick="jumpToSetting('health', 'health', 'services', 'healthServicesGrid')">
+        <span id="sidebarHealthDot" class="dot ok"></span>
+        <span id="sidebarHealthTxt">Сервисы</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- TAB 1: FULL-HEIGHT DESKTOP AI CHAT CLIENT -->
+    <section id="tab-live" class="tab-pane active">
+      <div class="chat-workspace">
+        <div id="quickstartStrip" class="quickstart-strip done">
+          <span class="quickstart-title">Настройка:</span>
+          <div id="quickstartSteps" class="quickstart-steps"></div>
+        </div>
+
+        <div id="chatDropOverlay" class="chat-drop-overlay" aria-hidden="true">
+          <div class="chat-drop-box">Отпусти фото или скриншот, чтобы прикрепить к сообщению</div>
+        </div>
+
+        <div id="microAppDock" class="ma-dock" style="display:none;"></div>
+
+        <div id="liveFeed" class="live-feed chat-stream">
+          <div class="live-empty chat-hero" id="liveEmptyHint">
+            <div class="chat-hero-orb" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h2>Чем помочь сегодня?</h2>
+            <p>Голосом, текстом, скриншотом (Ctrl+V) или выдели область экрана через Alt+S.</p>
+            <div class="starter-grid" id="liveStarterGrid">
+              <button class="starter-card" type="button" onclick="triggerRegionCapture()">
+                <b>Обвести область экрана</b>
+                <span>Alt+S · Анализ фрагмента через Vision</span>
+              </button>
+              <button class="starter-card" type="button" onclick="sendChat('Переведи текст в буфере на английский')">
+                <b>Магический буфер обмена</b>
+                <span>Перевод, правка ошибок и стиль</span>
+              </button>
+              <button class="starter-card" type="button" onclick="sendChat('Какая загрузка процессора и оперативки сейчас?')">
+                <b>Состояние системы</b>
+                <span>Загрузка CPU и свободная память</span>
+              </button>
+              <button class="starter-card" type="button" onclick="sendChat('Что нового в телеге?')">
+                <b>Сообщения Telegram</b>
+                <span>Непрочитанные из AyuGram</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-dock">
+          <div id="confirmGateBanner" class="confirm-gate-banner" style="display:none;">
+            <div class="confirm-gate-left">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+              <div>
+                <div id="confirmGateTitle" class="confirm-gate-title">Подтвердить действие?</div>
+                <div id="confirmGateDetail" class="confirm-gate-detail"></div>
+              </div>
+            </div>
+            <div class="confirm-gate-actions">
+              <button class="btn btn-sm" type="button" onclick="decideConfirmGate(true)">Подтвердить</button>
+              <button class="btn danger btn-sm" type="button" onclick="decideConfirmGate(false)">Отмена</button>
+            </div>
+          </div>
+          <div id="chatAttachPreview" class="attach-strip" style="display:none;"></div>
+          <input type="file" id="chatImageInput" accept="image/*" multiple hidden>
+
+          <div class="chat-input-wrap">
+            <textarea id="chatInput" rows="1" placeholder="Напиши Пятнице или вставь фото (Ctrl+V)..."></textarea>
+          </div>
+
+          <div class="chat-dock-bar">
+            <div class="chat-dock-left">
+              <button class="icon-pill" type="button" onclick="triggerImagePick()" title="Прикрепить фото или скриншот">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Фото</span>
+              </button>
+              <button class="icon-pill" type="button" onclick="triggerRegionCapture()" title="Выделить область экрана (Alt+S)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+                <span>Область</span>
+              </button>
+              <button type="button" id="chatSpeakBtn" class="speak-toggle" onclick="toggleChatSpeak()" title="Озвучивать ответ">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg><span>Тихо</span>
+              </button>
+              <button class="icon-pill icon-pill-muted" type="button" onclick="clearFeed(false)" title="Очистить историю экрана">
+                <span>Очистить</span>
+              </button>
+            </div>
+
+            <div class="chat-dock-right">
+              <div class="live-state compact">
+                <span id="liveBusyDot" class="dot ok"></span>
+                <span id="liveBusyTxt">Готова</span>
+              </div>
+              <button class="btn danger btn-sm" type="button" id="btnLiveStop" onclick="cancelChat()" disabled style="display:none;">Стоп</button>
+              <button class="btn-send" type="button" id="btnChatSend" onclick="sendChat()" title="Отправить (Enter)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="imgLightbox" class="img-lightbox" onclick="closeImageLightbox()" style="display:none;">
+      <img id="imgLightboxPic" src="" alt="Просмотр изображения">
+    </div>
+
+    <!-- TAB 2: VOICE & AUDIO (with inner sub-tabs) -->
+    <section id="tab-voice" class="tab-pane">
+      <div class="pane-head">
+        <h2>Голос и звук</h2>
+        <p id="voicePaneDesc">Голос Пятницы, микрофон и активация</p>
+      </div>
+
+      <div class="sub-tabs" data-sub-group="voice">
+        <button class="sub-tab active" type="button" data-sub-group="voice" data-sub="tts" onclick="showSubTab('voice','tts',this)">Озвучка</button>
+        <button class="sub-tab" type="button" data-sub-group="voice" data-sub="stt" onclick="showSubTab('voice','stt',this)">Микрофон и речь</button>
+        <button class="sub-tab" type="button" data-sub-group="voice" data-sub="voiceprint" onclick="showSubTab('voice','voiceprint',this)">Отпечаток голоса</button>
+      </div>
+
+      <!-- Voice sub-tab 1: TTS -->
+      <div class="sub-pane active" data-sub-group="voice" data-sub="tts">
+        <div class="grid">
+          <div class="card" id="cardTts">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>Голос и движок</span></h3>
+            <div class="toggle-row" style="margin-top:0;">
+              <span class="lbl-left">Озвучивать ответы голосом</span>
+              <input type="checkbox" id="tts_enabled">
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Движок озвучки</span></div>
+              <select id="tts_engine" onchange="syncTtsEngineUI()">
+                <option value="edge">Edge-TTS (Microsoft)</option>
+                <option value="fish">Fish Audio</option>
+                <option value="gemini">Gemini Live</option>
+              </select>
+            </div>
+            <div id="ttsVoiceWrap" class="sub-panel">
+              <div class="lbl"><span class="lbl-left">Голос выбранного движка</span></div>
+              <select id="tts_voice">
+                <option value="ru-RU-SvetlanaNeural" data-engine="edge">Svetlana (Edge-TTS, женский)</option>
+                <option value="ru-RU-DmitryNeural" data-engine="edge">Dmitry (Edge-TTS, мужской)</option>
+                <option value="Kore" data-engine="gemini">Kore (Gemini — уверенный женский)</option>
+                <option value="Aoede" data-engine="gemini">Aoede (Gemini — мягкий женский)</option>
+                <option value="Charon" data-engine="gemini">Charon (Gemini — глубокий мужской)</option>
+                <option value="Fenrir" data-engine="gemini">Fenrir (Gemini — дерзкий мужской)</option>
+                <option value="Orus" data-engine="gemini">Orus (Gemini — спокойный мужской)</option>
+                <option value="Puck" data-engine="gemini">Puck (Gemini — живой мужской)</option>
+              </select>
+            </div>
+            <div id="fishAudioBox" class="sub-panel" style="display:none;">
+              <div class="lbl"><span class="lbl-left">Fish Audio — голос и API</span><span class="status-tag" id="badgeFishKey">Не задан</span></div>
+              <input type="password" id="fish_audio_api_key" placeholder="Fish Audio API Key" style="margin-bottom:7px;">
+              <input type="text" id="fish_audio_voice_id" placeholder="Reference / Voice ID с fish.audio (опц.)" style="margin-bottom:7px;">
+              <select id="fish_audio_model">
+                <option value="s2.1-pro-free">s2.1-pro-free (бесплатный тир)</option>
+                <option value="s2.1-pro">s2.1-pro (платный)</option>
+                <option value="s2-pro">s2-pro</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="lbl">
+                <span class="lbl-left">Скорость речи</span>
+                <span class="val-tag" id="tts_speed_val">1.00x</span>
+              </div>
+              <input type="range" id="tts_speed" min="0.70" max="1.40" step="0.05" value="1.00" oninput="updateRangeFill(this);document.getElementById('tts_speed_val').textContent=Number(this.value).toFixed(2)+'x'">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Речь и звуки</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Стиль ответов</span></div>
+              <select id="reply_style">
+                <option value="concise">Краткий («Готово.», «Открыла.»)</option>
+                <option value="normal">Подробный</option>
+              </select>
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Объёмный голос</span>
+              <input type="checkbox" id="tts_ai_fx">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Звуковой сигнал активации</span>
+              <input type="checkbox" id="ui_sounds">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Звук вместо коротких ответов</span>
+              <input type="checkbox" id="short_reply_chime">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Озвучивать фразы по мере ответа</span>
+              <input type="checkbox" id="tts_streaming">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Приглушать звук ПК при речи</span>
+              <input type="checkbox" id="audio_ducking">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice sub-tab 2: STT & Microphone -->
+      <div class="sub-pane" data-sub-group="voice" data-sub="stt">
+        <div class="grid">
+          <div class="card" id="cardStt">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>Распознавание речи</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Движок распознавания речи</span></div>
+              <select id="stt_provider" onchange="syncTtsEngineUI()">
+                <option value="gigaam">GigaAM-v4 Streaming (локально — рекомендуется)</option>
+                <option value="deepgram">Deepgram Nova-3</option>
+                <option value="google_live">Google Gemini Live</option>
+                <option value="groq">Groq Whisper</option>
+                <option value="gemini">Gemini REST</option>
+                <option value="auto">Авто</option>
+              </select>
+            </div>
+            <div id="gigaamModelBox" class="sub-panel" style="display:none;">
+              <div class="lbl">
+                <span class="lbl-left">Модель GigaAM-v4 Streaming (~240 МБ)</span>
+                <span class="status-tag" id="badgeGigaam">—</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+                <button class="btn sec btn-sm" id="btnDownloadGigaam" type="button" onclick="downloadGigaam()">Скачать модель</button>
+                <span id="gigaamDlInfo" style="font-size:12px;color:var(--muted);"></span>
+              </div>
+            </div>
+            <div id="googleVoiceKeyBox" class="sub-panel">
+              <div class="lbl">
+                <span class="lbl-left">Ключ Gemini для голоса</span>
+                <span class="status-tag" id="badgeVoiceKey">—</span>
+              </div>
+              <input type="password" id="voice_api_key" placeholder="AIzaSy... (необязательно)">
+            </div>
+            <div id="deepgramVoiceKeyBox" class="sub-panel">
+              <div class="lbl">
+                <span class="lbl-left">Deepgram ключ <a class="key-link" href="https://console.deepgram.com/" target="_blank" rel="noopener">Получить ↗</a></span>
+                <span class="status-tag" id="badgeDgKey">—</span>
+              </div>
+              <div class="row2">
+                <input type="password" id="deepgram_api_key" placeholder="Токен Deepgram">
+                <button class="btn sec" type="button" onclick="testProvider('deepgram')">Проверить</button>
+              </div>
+              <div id="dgTestStatus" style="font-size:11.5px;color:var(--muted);margin-top:5px;"></div>
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left" id="lblWakeAlways">Всегда слушать имя («Пятница»)</span>
+              <input type="checkbox" id="wake_enabled">
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Распознавание имени</span></div>
+              <select id="wake_engine" onchange="syncTtsEngineUI()">
+                <option value="auto">Авто</option>
+                <option value="google_live">Google Gemini Live</option>
+                <option value="deepgram">Deepgram Nova-3</option>
+                <option value="gigaam">GigaAM-v4 Streaming (локально)</option>
+                <option value="openwakeword">openWakeWord</option>
+                <option value="vosk">Офлайн Vosk</option>
+              </select>
+            </div>
+            <div id="wakeStatus" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+          </div>
+
+          <div class="card">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="23"/><line x1="8" x2="16" y1="23" y2="23"/></svg>Микрофон и диалог</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Микрофон</span></div>
+              <select id="mic_device"></select>
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Режим звука</span></div>
+              <select id="audio_mode">
+                <option value="speakers">Колонки</option>
+                <option value="headphones">Наушники</option>
+              </select>
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Подавление эха из колонок</span>
+              <input type="checkbox" id="aec_enabled">
+            </div>
+            <div id="aecStatus" style="font-size:11.5px;color:var(--muted);margin-top:6px;"></div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Окно диалога после ответа (сек)</span></div>
+              <input type="number" id="dialog_window" min="0" max="60">
+            </div>
+
+            <details class="acc">
+              <summary>Чувствительность активации</summary>
+              <div class="field" style="margin-top:4px;">
+                <div class="lbl">
+                  <span class="lbl-left">Порог отклика</span>
+                  <span class="val-tag" id="wake_sens_val">0.50</span>
+                </div>
+                <input type="range" id="wake_sensitivity" min="0.20" max="0.85" step="0.05" value="0.50" oninput="updateRangeFill(this);document.getElementById('wake_sens_val').textContent=Number(this.value).toFixed(2)">
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice sub-tab 3: Voiceprint -->
+      <div class="sub-pane" data-sub-group="voice" data-sub="voiceprint">
+        <div class="grid">
+          <div class="card card-full" id="voiceprintCard">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>Отпечаток голоса</span>
+              <span class="status-tag" id="vpStatusBadge">Не записан</span>
+            </h3>
+            <div class="toggle-row" style="margin-top:0;">
+              <span class="lbl-left">Откликаться только на мой голос</span>
+              <input type="checkbox" id="voiceprint_enabled">
+            </div>
+            <div class="field">
+              <div class="lbl">
+                <span class="lbl-left">Точность распознавания</span>
+                <span class="val-tag" id="vp_thr_val">58%</span>
+              </div>
+              <input type="range" id="voiceprint_threshold" min="0.30" max="0.85" step="0.02" value="0.58" oninput="updateRangeFill(this);document.getElementById('vp_thr_val').textContent=Math.round(Number(this.value)*100)+'%'">
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+              <button class="btn" type="button" id="btnVpEnroll" onclick="startVpWizard()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg><span>Настроить голос</span></button>
+              <button class="btn sec" type="button" id="btnVpAppend" onclick="startVpEnroll(true)" style="display:none;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>Дозаписать (+5 сек)</span></button>
+              <button class="btn sec" type="button" id="btnVpTest" onclick="startVpTest()" style="display:none;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Проверить (3 сек)</span></button>
+              <button class="btn danger" type="button" id="btnVpClear" onclick="clearVp()" style="display:none;">✕ Удалить</button>
+            </div>
+            <div id="vpLiveBox" class="sub-panel" style="display:none;margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+                <span id="vpLiveStep" style="font-size:12px;font-weight:700;color:#c4b5fd;"></span>
+                <span id="vpWizardDots" style="display:flex;align-items:center;gap:5px;"></span>
+                <button class="btn danger" type="button" id="btnVpCancel" onclick="cancelVp()">Отмена</button>
+              </div>
+              <div id="vpLivePhrase" style="display:none;font-size:16px;font-weight:700;color:#fafafa;padding:10px 12px;border-radius:10px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.32);margin-bottom:8px;line-height:1.35;"></div>
+              <div id="vpLivePrompt" style="font-size:12.5px;color:#ddd6fe;margin-bottom:8px;line-height:1.4;"></div>
+              <div style="height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:8px;">
+                <div id="vpLiveBar" style="height:100%;width:0%;background:linear-gradient(90deg,#8b5cf6,#22d3ee);transition:width .2s;"></div>
+              </div>
+              <div id="vpLiveMsg" style="font-size:12px;color:var(--text-2);"></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <button class="btn" type="button" id="btnVpStepTrigger" onclick="triggerVpStep()" style="display:none;">Записать шаг (Пробел)</button>
+                <button class="btn sec" type="button" id="btnVpWizardFinish" onclick="finishVpWizard()" style="display:none;">Завершить сейчас</button>
+              </div>
+            </div>
+            <div id="vpTestResult" style="display:none;margin-top:10px;font-size:12.5px;font-weight:600;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTELLIGENCE, MEMORY & AUTOMATION -->
+    <section id="tab-brain" class="tab-pane">
+      <div class="pane-head">
+        <h2>Интеллект</h2>
+        <p>Модели, память и сценарии</p>
+      </div>
+
+      <div class="sub-tabs" data-sub-group="brain">
+        <button class="sub-tab active" type="button" data-sub-group="brain" data-sub="models" onclick="showSubTab('brain','models',this)">Модели и ключи</button>
+        <button class="sub-tab" type="button" data-sub-group="brain" data-sub="engineer" onclick="showSubTab('brain','engineer',this)">Инженер</button>
+        <button class="sub-tab" type="button" data-sub-group="brain" data-sub="memory" onclick="showSubTab('brain','memory',this)">Память и профиль</button>
+        <button class="sub-tab" type="button" data-sub-group="brain" data-sub="automation" onclick="showSubTab('brain','automation',this)">Сценарии и автозадачи</button>
+      </div>
+
+      <!-- Brain sub-tab 1: Models, Keys, Network & Identity -->
+      <div id="brainModelsPane" class="sub-pane active" data-sub-group="brain" data-sub="models">
+        <div class="grid">
+          <div class="card" id="cardBrainModel">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/></svg>Режим работы ИИ</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Режим</span></div>
+              <select id="llm_provider" onchange="syncLlmProviderUI()">
+                <option value="hybrid">Гибрид (Основная + Доп. модель)</option>
+                <option value="gemini">Только Gemini</option>
+                <option value="openai_compat">Z.ai / OpenAI-compat (GLM-4.5-Flash, DeepSeek, Ollama)</option>
+                <option value="groq">Только Groq LPU</option>
+              </select>
+            </div>
+            <div id="hybridConfigBox" class="sub-panel" style="display:none;margin-top:8px;">
+              <div class="field" style="margin-top:0;">
+                <div class="lbl"><span class="lbl-left">Основная модель (главный мозг)</span></div>
+                <select id="hybrid_primary" onchange="syncLlmProviderUI()">
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai_compat">Z.ai / OpenAI-compat (GLM-4.5-Flash, DeepSeek, Ollama)</option>
+                  <option value="groq">Groq LPU</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="lbl"><span class="lbl-left">Дополнительная модель</span></div>
+                <select id="hybrid_secondary" onchange="syncLlmProviderUI()">
+                  <option value="groq">Groq LPU (сверхбыстрые команды)</option>
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai_compat">Z.ai / OpenAI-compat (GLM-4.5-Flash, DeepSeek, Ollama)</option>
+                  <option value="none">Без доп. модели (только основная)</option>
+                </select>
+              </div>
+              <div class="field" id="hybridRoleBox">
+                <div class="lbl"><span class="lbl-left">Роль доп. модели</span></div>
+                <select id="hybrid_role" onchange="syncLlmProviderUI()">
+                  <option value="fast_and_fallback">Быстрый роутер (простые команды) + резерв</option>
+                  <option value="fallback_only">Только резерв (fallback при сбое основной)</option>
+                </select>
+              </div>
+              <div id="hybridRouteSummary" style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45;"></div>
+            </div>
+          </div>
+
+          <div class="card" id="cardBrainKeys">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>Провайдеры, модели и ключи</span></h3>
+
+            <div id="providerCardGemini" class="sub-panel" style="margin-top:0;">
+              <div class="lbl">
+                <span class="lbl-left">Google Gemini <a class="key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Получить ↗</a></span>
+                <span class="status-tag" id="badgeGeminiStatus">Не задан</span>
+              </div>
+              <div class="row2" style="margin-bottom:8px;">
+                <select id="model"></select>
+                <button class="btn sec" type="button" onclick="testProvider('gemini')">Проверить</button>
+              </div>
+              <div id="geminiTestStatus" style="font-size:11.5px;color:var(--muted);margin-bottom:7px;"></div>
+              <div id="keysList" style="margin-bottom:8px;"></div>
+              <div class="row2">
+                <input type="password" id="new_pool_key" placeholder="AIzaSy... новый ключ">
+                <button class="btn sec" type="button" onclick="addPoolKey()">+ Добавить</button>
+              </div>
+            </div>
+
+            <div id="openaiCompatBox" class="sub-panel" style="display:none;margin-top:10px;">
+              <div class="lbl">
+                <span class="lbl-left">Z.ai / OpenAI-compat <a class="key-link" href="https://z.ai/manage-apikey/apikey-list" target="_blank" rel="noopener">Ключ Z.ai ↗</a></span>
+                <span class="status-tag" id="badgeCompatKey">Не настроен</span>
+              </div>
+              <select id="openai_compat_preset" onchange="onOpenaiCompatPresetChange()" style="margin-bottom:7px;">
+                <option value="zai">Z.ai (GLM-4.5-Flash · РФ бесплатно без карты)</option>
+                <option value="openrouter">OpenRouter (openrouter.ai)</option>
+                <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+                <option value="openai">OpenAI (api.openai.com)</option>
+                <option value="ollama">Ollama (локально 127.0.0.1:11434)</option>
+                <option value="lmstudio">LM Studio (локально 127.0.0.1:1234)</option>
+                <option value="custom">Свой URL (/v1)</option>
+              </select>
+              <input type="text" id="openai_compat_base_url" class="mono" placeholder="https://api.z.ai/api/paas/v4" style="margin-bottom:7px;">
+              <input type="text" id="openai_compat_model" class="mono" placeholder="Модель (напр. glm-4.5-flash или qwen2.5:14b)" style="margin-bottom:7px;">
+              <div id="ollamaCtxBox" style="display:none;margin-bottom:7px;">
+                <div class="lbl" style="margin-bottom:3px;"><span class="lbl-left">Контекст Ollama (num_ctx)</span></div>
+                <select id="ollama_num_ctx">
+                  <option value="0">Авто (16K для инструментов / 8K для чата)</option>
+                  <option value="8192">8 192 токенов (экономия VRAM)</option>
+                  <option value="16384">16 384 токенов (рекомендуется)</option>
+                  <option value="32768">32 768 токенов (длинный контекст)</option>
+                </select>
+              </div>
+              <div class="row2" style="margin-bottom:6px;">
+                <input type="password" id="openai_compat_api_key" placeholder="Ключ Z.ai (id.secret с z.ai)">
+                <button class="btn sec" type="button" onclick="testOpenaiCompat()">Проверить</button>
+              </div>
+              <div id="compatTestStatus" style="font-size:11.5px;color:var(--muted);"></div>
+              <div id="compatModelWarning" style="display:none;margin-top:7px;padding:8px 10px;border-radius:8px;font-size:11.5px;line-height:1.45;"></div>
+            </div>
+
+            <div id="providerCardGroq" class="sub-panel" style="display:none;margin-top:10px;">
+              <div class="lbl">
+                <span class="lbl-left">Groq LPU <a class="key-link" href="https://console.groq.com/keys" target="_blank" rel="noopener">Получить ↗</a></span>
+                <span class="status-tag" id="badgeGroqKey">Не задан</span>
+              </div>
+              <select id="groq_model" style="margin-bottom:7px;">
+                <option value="qwen/qwen3.8-27b">qwen/qwen3.8-27b</option>
+                <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+                <option value="openai/gpt-oss-120b">openai/gpt-oss-120b</option>
+              </select>
+              <div class="row2" style="margin-bottom:5px;">
+                <input type="password" id="groq_api_key" placeholder="gsk_...">
+                <button class="btn sec" type="button" onclick="testProvider('groq')">Проверить</button>
+              </div>
+              <div id="groqTestStatus" style="font-size:11.5px;color:var(--muted);margin-bottom:4px;"></div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.4;">
+                В РФ API Groq возвращает 403 по IP — работает только через VPN или прокси (не через SmartDNS).
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="cardBrainNetwork">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Сеть, прокси и лимиты</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl">
+                <span class="lbl-left">Сеть и прокси (для РФ / VPN)</span>
+                <span class="status-tag" id="netStatusBadge">Авто</span>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="net_mode" onchange="syncNetModeUI()" style="flex:1;">
+                  <option value="auto">Авто (VPN / Системный / Напрямую)</option>
+                  <option value="smartdns">SmartDNS (только для ИИ, без VPN)</option>
+                  <option value="proxy">Свой прокси (SOCKS5 / HTTP)</option>
+                  <option value="direct">Напрямую (без прокси и SmartDNS)</option>
+                </select>
+                <button class="btn sec btn-sm" type="button" onclick="testNetworkConnection()">Проверить связь</button>
+              </div>
+              <div id="netModeHint" style="font-size:11.5px;color:var(--muted);margin-top:5px;">
+                Подхватывает VPN (TUN), системный прокси Windows или идёт напрямую.
+              </div>
+              <div id="customProxyBox" style="display:none;margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+                <input type="text" id="proxy" class="mono" placeholder="socks5://127.0.0.1:10808 или http://127.0.0.1:10809">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+                  <button class="btn sec btn-sm" type="button" onclick="applyProxyPreset('socks5://127.0.0.1:10808')">v2rayN :10808</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyProxyPreset('http://127.0.0.1:7890')">Clash :7890</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyProxyPreset('http://127.0.0.1:12334')">Hiddify :12334</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyProxyPreset('socks5://127.0.0.1:1080')">Sing-box :1080</button>
+                </div>
+                <label class="chk" style="margin-top:8px;display:flex;align-items:center;gap:8px;font-size:12px;">
+                  <input type="checkbox" id="proxy_bypass_lan" checked>
+                  <span>Обходить прокси для localhost и локальной сети (Ollama / LAN)</span>
+                </label>
+              </div>
+              <div id="smartDnsBox" style="display:none;margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);">
+                <input type="text" id="smart_dns" class="mono" placeholder="auto (умный подбор) или https://cf.dns-ai.ru/dns-query">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('auto')">Авто-подбор (рекомендуется)</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('https://cf.dns-ai.ru/dns-query')">DNS-AI (CF)</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('https://dns.comss.one/dns-query')">Comss DoH</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('tls://dns.malw.link')">Malw DNS (DoT)</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('https://dns.dns-ai.ru/dns-query')">DNS-AI</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applySmartDnsPreset('')">Очистить</button>
+                </div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4;">
+                  В режиме <b>auto</b> Пятница сама подбирает рабочий SmartDNS отдельно для мозгов (Gemini/OpenAI/Groq) и для голоса (Edge TTS / Fish Audio) без VPN. Windows и браузер не затрагиваются.
+                </div>
+              </div>
+              <div id="netDiagResult" style="margin-top:6px;font-size:11.5px;"></div>
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Макс. шагов за запрос</span></div>
+              <input type="number" id="max_steps" min="5" max="100">
+            </div>
+            <div class="field">
+              <div class="lbl">
+                <span class="lbl-left">Потоки субагентов в фоне</span>
+                <span class="status-tag" id="maxSubagentsVal">1 поток</span>
+              </div>
+              <input type="range" id="max_subagents" min="1" max="6" step="1" value="1">
+              <div id="maxSubagentsHint" style="font-size:11.5px;color:var(--muted);margin-top:5px;">
+                Free Tier режим: 1 фоновая задача (остальные ждут в очереди, без 429).
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="cardAssistantIdentity">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Личность ассистента</span></h3>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Имя ассистента</span></div>
+              <input type="text" id="assistant_name" placeholder="Пятница">
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Пол и род речи ассистента</span></div>
+              <select id="assistant_gender">
+                <option value="female">Женский (сделала, открыла, готова)</option>
+                <option value="male">Мужской (сделал, открыл, готов)</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Слова активации</span></div>
+              <input type="text" id="wake_words" placeholder="пятница, friday">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brain sub-tab 2: Memory & Profile -->
+      <!-- Brain sub-tab 3: Memory & User Profile -->
+      <div class="sub-pane" data-sub-group="brain" data-sub="memory">
+        <div class="grid">
+          <div class="card" id="cardMemoryFacts">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Запомненные факты</span></h3>
+            <div style="display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-bottom:8px;">
+              <input type="text" id="mem_key" placeholder="Ключ (напр. кино)">
+              <input type="text" id="mem_fact" placeholder="Факт">
+              <button class="btn sec" type="button" onclick="addMem()">+</button>
+            </div>
+            <div id="memoryList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+          </div>
+
+          <div class="card" id="cardProfileMd">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>О себе (profile.md)</span></h3>
+            <textarea id="profile_md" placeholder="Имя, предпочтения, сайты, стиль общения..." style="min-height:140px;"></textarea>
+            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn sec btn-sm" type="button" id="btnToggleProfileInterview" onclick="toggleProfileInterview()">Познакомиться с Пятницей (0 токенов)</button>
+              <button class="btn sec" type="button" onclick="saveProfile()">Сохранить</button>
+            </div>
+            <div id="profileInterviewDrawer" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:none;">
+              <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Ответь на пару коротких вопросов — Пятница соберёт компактный <code>profile.md</code> (до 700 знаков) и покажет предпросмотр:</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;">
+                <input type="text" id="pi_name" placeholder="Как тебя называть? (напр. Алексей)">
+                <select id="pi_tone">
+                  <option value="concise">Стиль: кратко и по делу</option>
+                  <option value="friendly">Стиль: дружелюбно и тепло</option>
+                  <option value="witty">Стиль: с лёгким юмором</option>
+                </select>
+                <input type="text" id="pi_occupation" placeholder="Занятия / хобби (Python, монтаж...)">
+                <input type="text" id="pi_media_sites" placeholder="Сайты для кино/музыки (Кинопоиск, YouTube, Spotify)">
+                <input type="text" id="pi_city" placeholder="Город (Москва, Алматы...)">
+                <input type="text" id="pi_avoid" placeholder="Чего избегать (длинных лекций...)">
+              </div>
+              <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+                <button class="btn sec btn-sm" type="button" onclick="buildProfileFromInterview(false)">Собрать предпросмотр</button>
+                <button class="btn btn-sm" type="button" onclick="buildProfileFromInterview(true)">Собрать и сохранить</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-full" id="cardUserProfile">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Личная карточка для форм и записей</span></h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+              <div>
+                <label for="up_full_name" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">ФИО / Имя</label>
+                <input type="text" id="up_full_name" placeholder="Например: Алексей Смирнов">
+              </div>
+              <div>
+                <label for="up_phone" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Телефон</label>
+                <input type="tel" id="up_phone" placeholder="+79991234567">
+              </div>
+              <div>
+                <label for="up_email" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Email</label>
+                <input type="email" id="up_email" placeholder="alex@example.com">
+              </div>
+              <div>
+                <label for="up_birth_date" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Дата рождения</label>
+                <input type="text" id="up_birth_date" placeholder="15.05.1999">
+              </div>
+              <div>
+                <label for="up_city" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Город</label>
+                <input type="text" id="up_city" placeholder="Алматы / Москва">
+              </div>
+              <div>
+                <label for="up_address" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Адрес</label>
+                <input type="text" id="up_address" placeholder="Улица, дом, квартира">
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <label for="up_notes" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Предпочтения (стрижка, бюджет, удобное время, комментарий к доставке)</label>
+              <input type="text" id="up_notes" placeholder="Например: мужская стрижка фейд, удобно после 18:00">
+            </div>
+            <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+              <button class="btn sec" type="button" onclick="saveUserProfile()">Сохранить карточку</button>
+            </div>
+          </div>
+
+          <div class="card card-full" id="cardRecall">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Локальный Recall (Память экрана)</span>
+              <span class="status-tag" id="badgeRecallStats">0 событий</span>
+            </h3>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              100% локально в SQLite: без скриншотов, 0 токенов в фоне. Банки, пароли, инкогнито, игры и полноэкранное видео пропускаются автоматически.
+            </div>
+            <div class="toggle-row" style="margin-top:0;">
+              <span class="lbl-left">Запоминать открытые сайты, окна и папки</span>
+              <input type="checkbox" id="recall_enabled" onchange="saveRecallSettings()">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Авто-пауза в играх и полноэкранном видео</span>
+              <input type="checkbox" id="recall_pause_games" onchange="saveRecallSettings()">
+            </div>
+            <div class="row2" style="margin-top:8px;align-items:center;">
+              <span style="font-size:12.5px;color:var(--muted);">Хранить историю:</span>
+              <select id="recall_days" onchange="saveRecallSettings()">
+                <option value="7">7 дней</option>
+                <option value="14">14 дней</option>
+                <option value="30">30 дней</option>
+                <option value="60">60 дней</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;align-items:center;">
+              <input type="text" id="recallQuery" placeholder="Поиск по памяти (напр. куртка озон вчера)..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchRecallUI();}">
+              <button class="btn sec btn-sm" type="button" onclick="searchRecallUI()">Найти</button>
+              <button class="btn danger btn-sm" type="button" onclick="clearRecallUI()">Очистить</button>
+            </div>
+            <div id="recallResults" style="color:var(--muted);font-size:12.5px;margin-top:10px;">Загрузка...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brain sub-tab 2: Background Engineer & Subagents -->
+      <div id="sub-brain-engineer" class="sub-pane" data-sub-group="brain" data-sub="engineer">
+        <div class="grid">
+          <div class="card card-full" id="cardEngineer">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Фоновый Инженер (сложные задачи)</span>
+              <span class="status-tag" id="badgeEngineerEffective">Авто</span>
+            </h3>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              Обычные команды работают мгновенно. Для создания скриптов, проектов, HTML-страниц, интеграций и починки кода Пятница тихо запускает инженера в фоне, не трогая мышь и окна.
+            </div>
+            <div id="engineerDetectedBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+            <div class="row2">
+              <div class="field">
+                <div class="lbl"><span class="lbl-left">Движок инженера</span></div>
+                <select id="engineer_backend" onchange="onEngineerBackendChange()">
+                  <option value="auto">Авто (сначала найденный CLI, иначе Встроенный)</option>
+                  <option value="claude_code">Claude Code (claude -p)</option>
+                  <option value="codex">Codex CLI (codex exec)</option>
+                  <option value="gemini_cli">Gemini CLI (gemini -p)</option>
+                  <option value="builtin">Встроенный (ключ Пятницы)</option>
+                  <option value="off">Выключен</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="lbl"><span class="lbl-left">Лимит времени (сек)</span></div>
+                <input type="number" id="engineer_timeout_sec" min="30" max="1800" step="30" value="300">
+              </div>
+            </div>
+            <div class="row2" style="margin-top:8px;">
+              <div class="field">
+                <div class="lbl"><span class="lbl-left">Модель инженера</span></div>
+                <select id="engineer_model_preset" onchange="onEngineerModelPresetChange()">
+                  <option value="">По умолчанию CLI</option>
+                </select>
+                <input type="text" id="engineer_model_custom" class="mono" placeholder="Например: claude-opus-5.5" style="display:none;margin-top:6px;">
+              </div>
+              <div class="field">
+                <div class="lbl"><span class="lbl-left">Глубина размышлений (Effort)</span></div>
+                <select id="engineer_effort">
+                  <option value="default">Как в настройках CLI</option>
+                  <option value="low">Low (максимальная скорость)</option>
+                  <option value="medium">Medium (баланс)</option>
+                  <option value="high">High (глубокий анализ)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <div class="lbl"><span class="lbl-left">Папка песочницы (пусто = friday_lab)</span></div>
+              <input type="text" id="engineer_workdir" placeholder="По умолчанию: <projects>/friday_lab">
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <div class="lbl"><span class="lbl-left">Сеть инженера</span></div>
+              <select id="engineer_net_mode" onchange="onEngineerNetModeChange()">
+                <option value="direct">Напрямую (реселлеры и системный VPN)</option>
+                <option value="friday_proxy">Через Xray / прокси Пятницы</option>
+                <option value="custom">Свой прокси</option>
+              </select>
+              <div id="engineerNetHint" style="font-size:11.5px;color:var(--muted);margin-top:4px;"></div>
+              <div id="engineer_proxy_wrap" style="display:none;margin-top:6px;">
+                <input type="text" id="engineer_proxy" class="mono" placeholder="http://127.0.0.1:10808 или socks5://127.0.0.1:1080">
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+              <button class="btn" type="button" id="btnSaveEngineer" onclick="saveEngineerSettings()">Сохранить</button>
+              <button class="btn sec" type="button" id="btnTestEngineer" onclick="testEngineerBackend()">Проверить движок</button>
+            </div>
+            <div class="toggle-row" style="margin-top:10px;">
+              <span class="lbl-left">Спрашивать подтверждение перед запуском инженера</span>
+              <input type="checkbox" id="engineer_confirm" checked>
+            </div>
+          </div>
+
+          <div class="card card-full" id="cardSubagents">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="14" y="3" rx="1"/><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"/></svg>Фоновые задачи (субагенты)</span>
+              <span class="status-tag" id="badgeSubagentsCount">0 шт.</span>
+            </h3>
+            <div id="subagentsList" style="color:var(--muted);font-size:13px;">
+              Фоновых задач нет — скажи например «Найди в фоне 3 автосервиса рядом и сравни цены».
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brain sub-tab 4: Routines, Cron & Skills -->
+      <div class="sub-pane" data-sub-group="brain" data-sub="automation">
+        <div class="grid">
+          <div class="card" id="cardRoutines">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Быстрые команды</span></h3>
+            <div id="routinesList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+            <details id="routineEditorBox" style="margin-top:12px;">
+              <summary class="btn sec btn-sm" style="cursor:pointer;display:inline-flex;width:auto;">+ Создать сценарий</summary>
+              <div style="display:grid;gap:10px;margin-top:12px;">
+                <div class="routine-nl-row">
+                  <input type="text" id="routine_nl_prompt" placeholder="Опиши словами: напр. «в доту» — открой Steam и Discord, сверни Brave" onkeydown="if(event.key==='Enter'){event.preventDefault();generateRoutineDraft();}">
+                  <button class="btn sec" type="button" id="btnGenRoutine" onclick="generateRoutineDraft()">Собрать</button>
+                </div>
+                <div class="routine-templates">
+                  <span class="routine-tpl-label">Шаблоны:</span>
+                  <button class="btn sec btn-sm" type="button" onclick="applyRoutineTemplate('work')">Работа</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyRoutineTemplate('movie')">Кино</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyRoutineTemplate('gaming')">Игры</button>
+                  <button class="btn sec btn-sm" type="button" onclick="applyRoutineTemplate('sleep')">Спать</button>
+                </div>
+                <input type="text" id="routine_name" placeholder="Название (напр. в доту)">
+                <input type="text" id="routine_triggers" placeholder="Фразы запуска через запятую (напр. в доту, игровой режим)">
+                <input type="text" id="routine_reply" placeholder="Что ответить вслух (необязательно)">
+                <div id="routineStepsBuilder" class="routine-steps-builder"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <button class="btn sec btn-sm" type="button" onclick="addRoutineStep()">+ Добавить шаг</button>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn sec btn-sm" type="button" onclick="resetRoutineEditor()">Очистить</button>
+                    <button class="btn" type="button" onclick="saveRoutine()">Сохранить</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card" id="cardCronJobs">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Автозадачи (Cron)</span>
+              <span class="status-tag" id="badgeCronCount">0 шт.</span>
+            </h3>
+            <div id="cronJobsList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+            <details id="cronEditorBox" style="margin-top:12px;">
+              <summary class="btn sec btn-sm" style="cursor:pointer;display:inline-flex;width:auto;">+ Добавить задачу</summary>
+              <div style="display:grid;gap:8px;margin-top:10px;">
+                <input type="text" id="cron_name" placeholder="Название (напр. Утренняя сводка)">
+                <input type="text" id="cron_schedule" placeholder="Расписание (напр. каждое утро в 8:30, каждые 30 минут, 30 8 * * *)">
+                <div class="row2">
+                  <select id="cron_mode">
+                    <option value="agent">Умная задача (через ИИ)</option>
+                    <option value="notify">Простое уведомление</option>
+                  </select>
+                  <select id="cron_deliver">
+                    <option value="island,telegram">Островок + Telegram</option>
+                    <option value="island,voice">Островок + Голос</option>
+                    <option value="telegram">Только Telegram</option>
+                    <option value="island">Только Островок</option>
+                  </select>
+                </div>
+                <textarea id="cron_prompt" placeholder="Что делать или напомнить (напр. Проверь непрочитанные в Telegram и погоду)" style="min-height:72px;"></textarea>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button class="btn sec btn-sm" type="button" onclick="addCronJob()">Создать задачу</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card" id="cardSkills">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Навыки (SKILL.md)</span>
+              <span class="status-tag" id="badgeSkillsCount">0 шт.</span>
+            </h3>
+            <div class="toggle-row" style="margin-top:0;margin-bottom:10px;">
+              <span class="lbl-left">Автоматически запоминать сложные сценарии как навыки</span>
+              <input type="checkbox" id="auto_skill_learning" onchange="toggleAutoSkillLearning(this.checked)">
+            </div>
+            <div id="skillsList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+            <details id="skillEditorBox" style="margin-top:12px;">
+              <summary class="btn sec btn-sm" style="cursor:pointer;display:inline-flex;width:auto;">+ Новый навык</summary>
+              <div style="display:grid;gap:8px;margin-top:10px;">
+                <input type="text" id="skill_name" placeholder="Название навыка (напр. Запись в барбершоп)">
+                <input type="text" id="skill_desc" placeholder="Краткое описание (когда применять)">
+                <input type="text" id="skill_triggers" placeholder="Ключевые слова / триггеры через запятую">
+                <textarea id="skill_body" placeholder="Пошаговая инструкция Markdown..." style="min-height:90px;"></textarea>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button class="btn sec btn-sm" type="button" onclick="saveSkill()">Сохранить навык</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TELEGRAM (Dedicated Section with 4 Sub-tabs) -->
+    <section id="tab-telegram" class="tab-pane">
+      <div class="pane-head">
+        <h2>Telegram</h2>
+        <p>Аккаунты, автоответчик, бот и звонки</p>
+      </div>
+
+      <div id="tgModuleDisabledBanner" class="module-disabled-banner" style="display:none;">
+        <div>
+          <div class="mdb-title">Модуль выключен</div>
+          <div class="mdb-desc">Фоновая синхронизация чатов и звонки в Telegram не активны, пока модуль выключен.</div>
+        </div>
+        <button class="btn btn-sm mdb-btn" type="button" onclick="enablePluginFromBanner('ayugram')">Включить модуль</button>
+      </div>
+
+      <div class="sub-tabs" data-sub-group="tg">
+        <button class="sub-tab active" type="button" data-sub-group="tg" data-sub="accounts" onclick="showSubTab('tg','accounts',this)">Аккаунты</button>
+        <button class="sub-tab" type="button" data-sub-group="tg" data-sub="vip" onclick="showSubTab('tg','vip',this)">VIP и ответы</button>
+        <button class="sub-tab" type="button" data-sub-group="tg" data-sub="bot" onclick="showSubTab('tg','bot',this)">Бот</button>
+        <button class="sub-tab" type="button" data-sub-group="tg" data-sub="calls" onclick="showSubTab('tg','calls',this)">Звонки</button>
+      </div>
+
+      <!-- TG sub-tab 1: Accounts -->
+      <div class="sub-pane active" data-sub-group="tg" data-sub="accounts">
+        <div class="grid">
+          <div class="card card-full" id="cardTgAccounts">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>AyuGram</span>
+              <span class="status-tag" id="badgeTgCreds">—</span>
+            </h3>
+            <div class="row3">
+              <input type="text" id="tg_api_id" placeholder="API ID (my.telegram.org)">
+              <input type="password" id="tg_api_hash" placeholder="API Hash">
+              <button class="btn sec" type="button" onclick="saveTgCreds()">Сохранить</button>
+            </div>
+            <div class="field" style="margin-top:10px;">
+              <div class="lbl">
+                <span class="lbl-left">Прокси для Telegram (tg-ws-proxy / MTProto / SOCKS5)</span>
+                <span class="status-tag" id="badgeTgProxy">—</span>
+              </div>
+              <div class="row2">
+                <input type="text" id="tg_proxy" class="mono" placeholder="tg://proxy?server=127.0.0.1&amp;port=1443&amp;secret=... или socks5://127.0.0.1:1080">
+                <button class="btn sec" type="button" onclick="saveTgCreds()">Сохранить</button>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45;">
+                Вставь ссылку прямо из <b>tg-ws-proxy</b> (<code>tg://proxy?...</code>, <code>tg://socks?...</code> или <code>socks5://...</code>). Работает для чатов Telegram вместе со SmartDNS без VPN.
+              </div>
+            </div>
+            <div class="toggle-row" style="margin-top:10px;">
+              <span class="lbl-left">Спрашивать перед отправкой сообщения</span>
+              <input type="checkbox" id="ayugram_confirm_send">
+            </div>
+
+            <div class="divider">
+              <div class="lbl"><span class="lbl-left">Подключённые аккаунты</span></div>
+              <div id="ayuAccountsList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+            </div>
+
+            <div class="row2" style="margin-top:12px;">
+              <input type="text" id="ayu_qr_label" placeholder="Метка аккаунта (напр. личный или рабочий)">
+              <button class="btn" type="button" id="btnStartAyuQr" onclick="startAyuQr()">Добавить по QR</button>
+            </div>
+
+            <div id="ayuQrBox" class="qr-stage" style="display:none;">
+              <div id="ayuQrMsg" style="font-size:12px;color:#e5e7eb;margin-bottom:10px;line-height:1.4;">Генерирую QR-код...</div>
+              <div id="ayuQrImgWrap" style="display:none;justify-content:center;margin-bottom:10px;">
+                <img id="ayuQrImg" alt="Telegram QR" class="qr-frame">
+              </div>
+              <div id="ayuQrPwdRow" style="display:none;gap:8px;margin-top:8px;">
+                <input type="password" id="ayu_qr_pwd" placeholder="Облачный пароль (2FA)" style="flex:1;">
+                <button class="btn" type="button" onclick="submitAyuPassword()">Войти (2FA)</button>
+              </div>
+              <div style="margin-top:10px;">
+                <button class="btn danger" type="button" onclick="cancelAyuQr()">Отменить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TG sub-tab 2: VIP, Away & Cameo -->
+      <div class="sub-pane" data-sub-group="tg" data-sub="vip">
+        <div class="grid">
+          <div class="card" id="cardTgVip">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>VIP и автоответчик</span>
+              <span class="status-tag" id="ayuVipCountBadge">0 VIP</span>
+            </h3>
+            <div id="ayuVipChips" class="vip-chips-wrap"></div>
+            <div class="row2" style="margin-top:8px;">
+              <input type="text" id="ayuVipAddInput" placeholder="Имя, @username, ID или *" onkeydown="if(event.key==='Enter'){event.preventDefault();addVipEntry();}">
+              <button class="btn sec" type="button" onclick="addVipEntry()">+ Добавить</button>
+            </div>
+            <div class="row2" style="margin-top:7px;">
+              <input type="text" id="ayugram_vip_contacts" placeholder="Список через запятую" onchange="renderVipChips(this.value)">
+              <button class="btn sec" type="button" onclick="saveTgCreds()">Сохранить</button>
+            </div>
+
+            <div class="toggle-row" style="margin-top:12px;">
+              <span class="lbl-left">Озвучивать голосовые от VIP</span>
+              <input type="checkbox" id="ayugram_vip_voice">
+            </div>
+            <div class="toggle-row">
+              <span class="lbl-left">Расшифровывать голосовые от VIP</span>
+              <input type="checkbox" id="ayugram_voice_transcribe">
+            </div>
+
+            <div class="divider">
+              <div class="toggle-row" style="margin-top:0;">
+                <span class="lbl-left">Автоответчик («Я отошёл») <span class="status-tag" id="badgeAyuAway" style="margin-left:6px;">Выкл</span></span>
+                <input type="checkbox" id="ayugram_away_mode">
+              </div>
+              <div class="sub-panel">
+                <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">
+                  <input type="text" id="ayugram_away_reason" placeholder="Причина (напр. скоро буду)">
+                  <input type="text" id="ayugram_away_signature" placeholder="Подпись (— Пятница)">
+                  <button class="btn sec" type="button" onclick="saveAyuAwaySettings()">Сохранить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="cardTgCameo">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Ответы в чатах по имени</span>
+              <span class="status-tag" id="badgeAyuCameo">Выкл</span>
+            </h3>
+            <div class="toggle-row" style="margin-top:0;">
+              <span class="lbl-left">Отвечать в чатах при обращении</span>
+              <input type="checkbox" id="ayugram_cameo_enabled">
+            </div>
+            <div class="sub-panel" style="margin-top:10px;">
+              <div class="lbl" style="margin-bottom:6px;">
+                <span class="lbl-left">Разрешённые чаты</span>
+                <span class="status-tag" id="ayuCameoCountBadge">Пусто</span>
+              </div>
+              <div id="ayuCameoChips" class="vip-chips-wrap"></div>
+              <div class="row2" style="margin-top:8px;">
+                <input type="text" id="ayuCameoAddInput" placeholder="Имя, @username или ID" onkeydown="if(event.key==='Enter'){event.preventDefault();addCameoEntry();}">
+                <button class="btn sec" type="button" onclick="addCameoEntry()">+ Добавить</button>
+              </div>
+              <div class="row2" style="margin-top:7px;">
+                <input type="text" id="ayugram_cameo_contacts" placeholder="Список через запятую" onchange="renderCameoChips(this.value)">
+                <button class="btn sec" type="button" onclick="saveAyuCameo()">Сохранить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TG sub-tab 3: Phone Bot -->
+      <div class="sub-pane" data-sub-group="tg" data-sub="bot">
+        <div class="grid">
+          <div class="card card-full" id="cardTgBot">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Бот для телефона</span>
+              <span class="status-tag" id="badgeTgBot">Не настроен</span>
+            </h3>
+            <div class="row4">
+              <input type="password" id="tg_bot_token" placeholder="Токен от @BotFather">
+              <input type="text" id="tg_bot_owner_id" placeholder="Твой User ID">
+              <input type="text" id="weather_city" placeholder="Город (для погоды)">
+              <button class="btn" type="button" onclick="saveRemoteBot()">Сохранить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TG sub-tab 4: VoIP Calls -->
+      <div class="sub-pane" data-sub-group="tg" data-sub="calls">
+        <div class="grid">
+          <div class="card card-full" id="tgCallCard">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Звонки в Telegram</span>
+              <span class="status-tag" id="badgeTgCall">Не подключён</span>
+            </h3>
+            <div class="row2" style="margin-bottom:10px;">
+              <input type="text" id="tg_call_target" placeholder="@username или ID">
+              <button class="btn sec" type="button" onclick="saveTgCallTarget()">Сохранить</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+              Важно для РФ: голосовые звонки Telegram используют UDP-трафик — для них нужен <b>VPN (TUN)</b>, <b>SOCKS5-прокси с поддержкой UDP</b> или <b>VPS Relay</b> (SmartDNS и tg-ws-proxy работают только для чатов).
+            </div>
+            <details class="acc" style="margin-bottom:10px;">
+              <summary>Сервер для звонков (релей)</summary>
+              <div class="row2" style="margin-bottom:8px;">
+                <input type="text" id="tg_call_relay_url" class="mono" placeholder="ws://127.0.0.1:18790/ws">
+                <input type="password" id="tg_call_relay_token" placeholder="Токен релея">
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn" type="button" onclick="saveTgCallRelay()">Сохранить</button>
+                <button class="btn sec" type="button" onclick="clearTgCallRelay()">Сбросить</button>
+              </div>
+            </details>
+            <div id="tgCallInfo" style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+              Аккаунт для звонков ещё не подключён.
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn" type="button" id="btnStartTgCallQr" onclick="startTgCallQr()">Подключить аккаунт Пятницы по QR</button>
+              <button class="btn sec" type="button" id="btnTgCallDial" onclick="dialTgCall()" style="display:none;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Позвонить мне</span></button>
+              <button class="btn danger" type="button" id="btnTgCallHangup" onclick="hangupTgCall()" style="display:none;"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/></svg><span>Сбросить</span></button>
+              <button class="btn danger" type="button" id="btnTgCallDisconnect" onclick="disconnectTgCall()" style="display:none;">✕ Отключить аккаунт</button>
+            </div>
+            <div class="divider" style="margin-top:14px;">
+              <div class="lbl" style="margin-bottom:6px;"><span class="lbl-left">Позвони и договорись (авто-звонок контакту)</span></div>
+              <div style="display:grid;gap:8px;">
+                <div class="row2">
+                  <input type="text" id="tg_mission_contact" placeholder="Кому (@username, имя из Telegram или ID)">
+                  <button class="btn sec" type="button" onclick="startTgMissionCall()">Позвонить с миссией</button>
+                </div>
+                <textarea id="tg_mission_text" placeholder="Цель разговора (напр. Узнай, есть ли окно на стрижку завтра после 18:00, и уточни цену)" style="min-height:60px;"></textarea>
+              </div>
+              <div id="tgMissionHistory" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
+            </div>
+            <div id="tgCallQrBox" class="qr-stage" style="display:none;">
+              <div id="tgCallQrMsg" style="font-size:12px;color:#e5e7eb;margin-bottom:10px;line-height:1.4;">Генерирую QR-код...</div>
+              <div id="tgCallQrImgWrap" style="display:none;justify-content:center;margin-bottom:10px;">
+                <img id="tgCallQrImg" alt="Telegram Call QR" class="qr-frame">
+              </div>
+              <div id="tgCallQrPwdRow" style="display:none;gap:8px;margin-top:8px;">
+                <input type="password" id="tg_call_qr_pwd" placeholder="Облачный пароль (2FA)" style="flex:1;">
+                <button class="btn" type="button" onclick="submitTgCallPassword()">Войти (2FA)</button>
+              </div>
+              <div style="margin-top:10px;">
+                <button class="btn danger" type="button" onclick="cancelTgCallQr()">Отменить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: APPS, MCP & PLUGINS -->
+    <section id="tab-apps" class="tab-pane">
+      <div class="pane-head">
+        <h2>Приложения</h2>
+        <p>Музыка, ПК, почта, MCP и модули</p>
+      </div>
+
+      <div class="sub-tabs" data-sub-group="apps">
+        <button class="sub-tab active" type="button" data-sub-group="apps" data-sub="pc" onclick="showSubTab('apps','pc',this)">Музыка, ПК и почта</button>
+        <button class="sub-tab" type="button" data-sub-group="apps" data-sub="mcp" onclick="showSubTab('apps','mcp',this)">MCP-серверы</button>
+        <button class="sub-tab" type="button" data-sub-group="apps" data-sub="plugins" onclick="showSubTab('apps','plugins',this)">Модули и плагины</button>
+      </div>
+
+      <!-- Apps sub-tab 1: Music, PC & Mail -->
+      <div class="sub-pane active" data-sub-group="apps" data-sub="pc">
+        <div class="grid">
+          <div class="card card-full" id="cardSpotify">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Музыка везде</span>
+              <span class="status-tag" id="badgeSpicetify">—</span>
+            </h3>
+
+            <div class="music-now-bar" id="musicNowPlayingBox">
+              <div class="music-now-icon" id="musicNowIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="music-now-info">
+                <div class="music-now-title" id="musicNowTitle">Ничего не играет</div>
+                <div class="music-now-meta" id="musicNowMeta">Открой Spotify, Яндекс Музыку, YouTube Music, SoundCloud или VK</div>
+              </div>
+              <div class="music-now-controls">
+                <button class="music-mini-btn" type="button" title="Предыдущий трек" onclick="musicControl('prev')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+                </button>
+                <button class="music-mini-btn primary" type="button" id="btnMusicToggle" title="Пауза / Воспроизведение" onclick="musicControl('toggle')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button class="music-mini-btn" type="button" title="Следующий трек" onclick="musicControl('next')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+                </button>
+                <button class="music-mini-btn" type="button" title="Лайк" onclick="musicControl('like')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="sub" style="margin:12px 0 6px;">Приоритет музыкальных сервисов (сверху вниз):</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
+              Пятница включает треки в первом доступном сервисе по списку (или в том, который назовёшь голосом).
+            </div>
+            <div id="musicPriorityList" class="music-priority-list"></div>
+
+            <div id="musicDesktopBridgesBox" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;"></div>
+            <div class="music-spicetify-foot">
+              <div id="spStatusTxt" style="font-size:12px;color:var(--muted);line-height:1.45;">
+                Ожидание подключения Spicetify...
+              </div>
+              <button class="btn sec" type="button" id="btnInstallSpicetify" onclick="installSpicetify()" style="flex-shrink:0;">Установить Spicetify</button>
+            </div>
+          </div>
+
+          <div class="card" id="cardPcTools">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>ПК и игры</span>
+              <span class="status-tag on" id="badgeDevTools">Готово</span>
+            </h3>
+            <div id="devToolsStatus" style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+              Загрузка...
+            </div>
+            <div class="toggle-row" style="margin-top:12px;">
+              <span class="lbl-left">Авто-режим для игр</span>
+              <input type="checkbox" id="game_watcher_enabled">
+            </div>
+          </div>
+
+          <div class="card card-full" id="cardDesktopScenes">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>Сейвы рабочего стола (F5 / F9)</span></h3>
+              <span class="status-tag" id="badgeScenesCount">0 шт.</span>
+            </div>
+            <div class="sub" id="scenesHotkeyHint" style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              Хоткеи: Alt+F5 — быстрое сохранение (вкладки, окна, папки, музыка и контекст), Alt+F9 — восстановить 1-в-1.
+            </div>
+            <div style="display:grid;grid-template-columns:minmax(140px,1fr) minmax(180px,1.5fr) auto auto;gap:8px;margin-bottom:10px;align-items:center;">
+              <input type="text" id="scene_name" placeholder="Название сцены (пусто = Быстрый сейв)">
+              <input type="text" id="scene_note" placeholder="Контекст задачи (необязательно)">
+              <button class="btn" type="button" onclick="saveDesktopSceneUI()">Сохранить (F5)</button>
+              <button class="btn sec" type="button" onclick="restoreDesktopSceneUI('quicksave')">Загрузить F9</button>
+            </div>
+            <div id="desktopScenesList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+          </div>
+
+          <div class="card" id="cardMail">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Почта и Google</span></h3>
+            <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:8px;">
+              <input type="text" id="imap_label" placeholder="Название (напр. работа)">
+              <input type="text" id="imap_email" placeholder="user@yandex.ru">
+            </div>
+            <div class="row3" style="margin-top:8px;margin-bottom:8px;">
+              <input type="password" id="imap_pass" placeholder="Пароль приложения">
+              <input type="text" id="imap_host" placeholder="IMAP (авто)">
+              <button class="btn sec" type="button" onclick="addImap()">+ Добавить</button>
+            </div>
+            <div id="imapList" style="color:var(--muted);font-size:13px;"></div>
+            <div class="divider" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="googleStatus" style="font-size:12.5px;color:var(--muted);">Проверка Google...</span>
+              <button class="btn sec" type="button" onclick="connectGoogle()" style="font-size:12px;padding:7px 12px;">Подключить Google</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps sub-tab 2: MCP Store & Hub -->
+      <div class="sub-pane" data-sub-group="apps" data-sub="mcp">
+        <div id="mcpModuleDisabledBanner" class="module-disabled-banner" style="display:none;">
+          <div>
+            <div class="mdb-title">Модуль выключен</div>
+            <div class="mdb-desc">Внешние MCP-серверы не запускаются, пока модуль «Внешние MCP-серверы» выключен.</div>
+          </div>
+          <button class="btn btn-sm mdb-btn" type="button" onclick="enablePluginFromBanner('mcp_hub')">Включить модуль</button>
+        </div>
+        <div class="grid">
+          <div class="card card-full">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Установленные MCP-серверы</span>
+              <span class="status-tag" id="badgeMcpCount">0 шт.</span>
+            </h3>
+            <div id="mcpInstalledList" style="color:var(--muted);font-size:13px;">Загрузка...</div>
+
+            <details class="acc" style="margin-top:14px;">
+              <summary>+ Подключить свой MCP вручную (npx / python / URL)</summary>
+              <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;margin-top:8px;">
+                <input type="text" id="mcpCustomTitle" placeholder="Название (напр. my-obsidian)">
+                <input type="text" id="mcpCustomCmd" placeholder="Команда (напр. npx -y ... или python ...)">
+              </div>
+              <div class="row3" style="margin-top:8px;">
+                <input type="text" id="mcpCustomUrl" placeholder="Или Remote HTTP/SSE URL">
+                <input type="text" id="mcpCustomEnv" placeholder="KEY=VAL, KEY2=VAL2 (опц.)">
+                <button class="btn" type="button" onclick="installCustomMcp()">Подключить</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="card card-full" id="cardMcpStore">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Каталог MCP Registry</span></h3>
+            <div class="row2">
+              <input type="text" id="mcp_search_q" placeholder="Поиск в MCP Registry (github, obsidian, notion, youtube, fetch...)" onkeydown="if(event.key==='Enter'){searchMcpStore();}">
+              <button class="btn" type="button" id="btnMcpSearch" onclick="searchMcpStore()">Найти</button>
+            </div>
+            <div class="chips-row">
+              <button class="chip" type="button" onclick="quickMcpSearch('')">Популярные</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('github')">GitHub</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('obsidian')">Obsidian</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('notion')">Notion</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('youtube')">YouTube</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('fetch')">Web Fetch</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('filesystem')">Filesystem</button>
+              <button class="chip" type="button" onclick="quickMcpSearch('discord')">Discord</button>
+            </div>
+            <div id="mcpStoreGrid" class="mcp-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps sub-tab 3: Modules & Plugins Manager -->
+      <div class="sub-pane" data-sub-group="apps" data-sub="plugins">
+        <div class="pane-inline-head">
+          <div style="font-size:13px;color:var(--muted);">Включай и выключай функции Пятницы без перезапуска</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sec btn-sm" id="btnReloadPlugins" onclick="reloadExternalPluginsUI()" title="Пересканировать папку plugins/">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>Пересканировать</span>
+            </button>
+            <span class="status-tag" id="badgePluginsSummary">18 / 18 активно</span>
+          </div>
+        </div>
+
+        <div class="plugins-profiles-wrap">
+          <div class="plugins-profiles-label">Профили в 1 клик</div>
+          <div id="pluginsProfilesRow" class="plugins-profiles">
+            <button type="button" class="plg-profile-btn is-active" onclick="applyPluginProfile('full')"><span>Всё включено</span></button>
+            <button type="button" class="plg-profile-btn" onclick="applyPluginProfile('light')"><span>Лёгкий режим</span></button>
+            <button type="button" class="plg-profile-btn" onclick="applyPluginProfile('international_en')"><span>Международный (EN)</span></button>
+          </div>
+        </div>
+
+        <div class="plugins-toolbar">
+          <div id="pluginsCategoryBar" class="chips-row" style="margin:0;">
+            <button type="button" class="chip active" onclick="filterPluginsCategory('all')">Все</button>
+            <button type="button" class="chip" onclick="filterPluginsCategory('comms')">Связь</button>
+            <button type="button" class="chip" onclick="filterPluginsCategory('web_media')">Браузер и сервисы</button>
+            <button type="button" class="chip" onclick="filterPluginsCategory('automation')">Экран и автоматизация</button>
+            <button type="button" class="chip" onclick="filterPluginsCategory('background')">Фон и защита</button>
+            <button type="button" class="chip" onclick="filterPluginsCategory('external')">Внешние плагины</button>
+          </div>
+          <input type="text" id="pluginsSearchInput" class="plugins-search" placeholder="Поиск модулей..." oninput="filterPluginsQuery(this.value)">
+        </div>
+
+        <div id="pluginsGrid" class="plugins-grid"></div>
+
+        <div id="extPluginConfigModal" class="ext-cfg-modal" style="display:none;" onclick="if(event.target===this) closeExternalPluginConfig()">
+          <div class="ext-cfg-box">
+            <div class="ext-cfg-head">
+              <div class="ext-cfg-title" id="extCfgTitle">Настройки плагина</div>
+              <button type="button" class="btn sec btn-sm" onclick="closeExternalPluginConfig()">Закрыть</button>
+            </div>
+            <div id="extCfgFields" class="ext-cfg-fields"></div>
+            <div class="ext-cfg-foot">
+              <button type="button" class="btn sec btn-sm" onclick="closeExternalPluginConfig()">Отмена</button>
+              <button type="button" class="btn primary btn-sm" onclick="saveExternalPluginConfig()">Сохранить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SYSTEM, APPEARANCE & BRAIN X-RAY -->
+    <section id="tab-health" class="tab-pane">
+      <div class="pane-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h2>Система</h2>
+          <p>Сервисы, автозапуск, оформление и рентген</p>
+        </div>
+        <button class="btn sec btn-sm" type="button" id="btnOpenOnboarding" onclick="openOnboardingWizard()">Мастер настройки</button>
+      </div>
+
+      <div class="sub-tabs" data-sub-group="health">
+        <button class="sub-tab active" type="button" data-sub-group="health" data-sub="appearance" onclick="showSubTab('health','appearance',this)">Оформление</button>
+        <button class="sub-tab" type="button" data-sub-group="health" data-sub="services" onclick="showSubTab('health','services',this)">Сервисы и запуск</button>
+        <button class="sub-tab" type="button" data-sub-group="health" data-sub="xray" onclick="showSubTab('health','xray',this)">Рентген мозга</button>
+      </div>
+
+      <!-- Health sub-tab 1: Autostart, Services & Logs -->
+      <div class="sub-pane" data-sub-group="health" data-sub="services">
+        <div class="grid">
+          <div class="card card-full" id="cardAutostart">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>Автозапуск</span>
+              <span class="status-tag" id="badgeNativeGui">—</span>
+            </h3>
+            <div class="toggle-row" style="margin-top:0;">
+              <span class="lbl-left" id="lblAutostart">Запускать Пятницу вместе с Windows</span>
+              <input type="checkbox" id="autostart_enabled">
+            </div>
+            <div id="nativeGuiStatus" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+          </div>
+
+          <div class="card card-full">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Состояние сервисов</span>
+              <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="status-tag" id="badgeHealthErrors">Проверка...</span>
+                <button class="btn sec btn-sm" type="button" id="btnCopyDiagReport" onclick="copyDiagnosticsReport()">Скопировать отчёт (без ключей)</button>
+                <button class="btn sec btn-sm" type="button" onclick="loadHealth()">Обновить</button>
+              </span>
+            </h3>
+            <div id="healthServicesGrid" class="health-grid">
+              <div style="color:var(--muted);font-size:13px;">Загрузка статусов...</div>
+            </div>
+            <div class="health-mini-pills">
+              <div class="pill"><span id="dgDot" class="dot"></span><span id="dgTxt">STT...</span></div>
+              <div class="pill"><span id="bridgeDot" class="dot"></span><span id="bridgeTxt">Браузер...</span></div>
+              <div class="pill"><span id="spDot" class="dot"></span><span id="spTxt">Spicetify...</span></div>
+              <div class="pill"><span id="agDot" class="dot"></span><span id="agTxt">AyuGram...</span></div>
+              <div class="pill"><span id="tgBotDot" class="dot"></span><span id="tgBotTxt">TG Бот...</span></div>
+              <div class="pill"><span id="mcpDot" class="dot"></span><span id="mcpTxt">MCP...</span></div>
+            </div>
+          </div>
+
+          <div class="card card-full">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>Журнал событий и ошибок</span>
+              <span style="display:flex;align-items:center;gap:10px;font-weight:400;font-size:12px;">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-2);">
+                  <input type="checkbox" id="healthErrorsOnly" onchange="loadHealth()">
+                  Только ошибки
+                </label>
+                <button class="btn sec btn-sm" type="button" onclick="loadHealth()">Обновить</button>
+                <button class="btn sec btn-sm" type="button" onclick="copyHealthLogs()">Скопировать</button>
+              </span>
+            </h3>
+            <pre id="healthLogBox" class="log-box">Загрузка журнала...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health sub-tab 2: Appearance & Dynamic Island -->
+      <div id="tab-appearance" class="sub-pane active" data-sub-group="health" data-sub="appearance">
+        <div class="grid">
+          <div class="card" id="cardThemeAppearance">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>Тема и жидкое стекло</span></h3>
+
+            <div class="theme-grid">
+              <button type="button" class="theme-tile active" data-theme-preset="obsidian" onclick="setThemePreset('obsidian')">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#09090b,#27272a);"></span>
+                <div><strong>Обсидиан</strong><span>Глубокое стекло</span></div>
+              </button>
+              <button type="button" class="theme-tile" data-theme-preset="oled" onclick="setThemePreset('oled')">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#000000,#141418);"></span>
+                <div><strong>Чистый OLED</strong><span>Абсолютный чёрный</span></div>
+              </button>
+              <button type="button" class="theme-tile" data-theme-preset="graphite" onclick="setThemePreset('graphite')">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#18181c,#32323a);"></span>
+                <div><strong>Графит</strong><span>Мягкий матовый</span></div>
+              </button>
+              <button type="button" class="theme-tile" data-theme-preset="frost" onclick="setThemePreset('frost')">
+                <span class="theme-swatch" style="background:linear-gradient(135deg,#282930,#4a4b57);"></span>
+                <div><strong>Дымчатое стекло</strong><span>Светлый блюр</span></div>
+              </button>
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Акцентный цвет интерфейса</span></div>
+              <div class="swatch-row" id="themeAccentSwatches">
+                <button type="button" class="swatch" data-color="#e4e4e7" style="background:#e4e4e7;" title="Платина" onclick="setAccentColor('#e4e4e7')"></button>
+                <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8;" title="Лёд" onclick="setAccentColor('#38bdf8')"></button>
+                <button type="button" class="swatch" data-color="#34d399" style="background:#34d399;" title="Изумруд" onclick="setAccentColor('#34d399')"></button>
+                <button type="button" class="swatch" data-color="#f59e0b" style="background:#f59e0b;" title="Янтарь" onclick="setAccentColor('#f59e0b')"></button>
+                <button type="button" class="swatch" data-color="#f43f5e" style="background:#f43f5e;" title="Рубин" onclick="setAccentColor('#f43f5e')"></button>
+                <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa;" title="Аметист" onclick="setAccentColor('#a78bfa')"></button>
+                <label class="color-picker-chip" title="Свой цвет">
+                  <input type="color" id="ui_accent_picker" value="#e4e4e7" oninput="setAccentColor(this.value)">
+                  <span>Свой</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Жидкое стекло и блюр</span><span class="val-tag" id="valGlass">72%</span></div>
+              <input type="range" id="ui_glass_range" min="0" max="100" step="1" value="72" oninput="updateAppearanceField('glass', Number(this.value))">
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Фоновое свечение</span><span class="val-tag" id="valGlow">28%</span></div>
+              <input type="range" id="ui_glow_range" min="0" max="100" step="1" value="28" oninput="updateAppearanceField('glow', Number(this.value))">
+            </div>
+
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn sec btn-sm" onclick="resetAppearance()">Сбросить по умолчанию</button>
+            </div>
+          </div>
+
+          <div class="card" id="cardIslandCustom">
+            <h3><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/></svg>Кастомизация Dynamic Island</span></h3>
+
+            <div id="islandPreviewStage" class="island-stage">
+              <div id="islandPreviewPill" class="island-preview-pill">
+                <span id="islandPreviewDot" class="island-preview-dot" style="display:none;"></span>
+                <span id="islandPreviewBars" class="island-preview-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                <span id="islandPreviewText">Слушаю тебя...</span>
+              </div>
+            </div>
+
+            <div class="chips-row" style="margin-top:0;margin-bottom:12px;">
+              <button type="button" class="chip active" data-island-state="listening" onclick="setIslandPreviewState('listening')">Слушаю</button>
+              <button type="button" class="chip" data-island-state="thinking" onclick="setIslandPreviewState('thinking')">Думаю</button>
+              <button type="button" class="chip" data-island-state="speaking" onclick="setIslandPreviewState('speaking')">Говорю</button>
+              <button type="button" class="chip" data-island-state="done" onclick="setIslandPreviewState('done')">Готово</button>
+            </div>
+
+            <div class="row2" style="grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="field" style="margin-top:0;">
+                <div class="lbl"><span class="lbl-left">Стиль островка</span></div>
+                <select id="island_style" onchange="updateAppearanceField('island_style', this.value, true)">
+                  <option value="glass">Жидкое стекло</option>
+                  <option value="oled">Чёрный OLED</option>
+                  <option value="graphite">Матовый графит</option>
+                  <option value="neon">Неоновый контур</option>
+                </select>
+              </div>
+              <div class="field" style="margin-top:0;">
+                <div class="lbl"><span class="lbl-left">Расположение</span></div>
+                <select id="island_position" onchange="updateAppearanceField('island_position', this.value, true)">
+                  <option value="top">Сверху по центру</option>
+                  <option value="bottom">Снизу по центру</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Акцент островка</span></div>
+              <div class="swatch-row" id="islandAccentSwatches">
+                <button type="button" class="chip" data-color="" onclick="setIslandAccentColor('')">Как у темы</button>
+                <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff;" title="Белый" onclick="setIslandAccentColor('#ffffff')"></button>
+                <button type="button" class="swatch" data-color="#38bdf8" style="background:#38bdf8;" onclick="setIslandAccentColor('#38bdf8')"></button>
+                <button type="button" class="swatch" data-color="#34d399" style="background:#34d399;" onclick="setIslandAccentColor('#34d399')"></button>
+                <button type="button" class="swatch" data-color="#a78bfa" style="background:#a78bfa;" onclick="setIslandAccentColor('#a78bfa')"></button>
+                <button type="button" class="swatch" data-color="#f43f5e" style="background:#f43f5e;" onclick="setIslandAccentColor('#f43f5e')"></button>
+                <label class="color-picker-chip" title="Свой цвет островка">
+                  <input type="color" id="ui_island_accent_picker" value="#38bdf8" oninput="setIslandAccentColor(this.value)">
+                  <span>Свой</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Прозрачность</span><span class="val-tag" id="valIslandOpacity">94%</span></div>
+              <input type="range" id="ui_island_opacity_range" min="65" max="100" step="1" value="94" oninput="updateAppearanceField('island_opacity', Number(this.value))">
+            </div>
+
+            <div class="field">
+              <div class="lbl"><span class="lbl-left">Размер островка</span><span class="val-tag" id="valIslandScale">100%</span></div>
+              <input type="range" id="ui_island_scale_range" min="80" max="135" step="1" value="100" oninput="updateAppearanceField('island_scale', Number(this.value))">
+            </div>
+
+            <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn" onclick="previewRealIsland()">Показать на экране</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health sub-tab 3: Live Latency Inspector -->
+      <div class="sub-pane" data-sub-group="health" data-sub="xray">
+        <div class="grid">
+          <div class="card card-full" id="cardLatencyXray">
+            <h3>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Рентген мозга — Live Latency Inspector</span>
+              <span style="display:flex;align-items:center;gap:8px;">
+                <span class="status-tag" id="badgeLatencyAvg">Нет замеров</span>
+                <button class="btn sec btn-sm" type="button" onclick="loadLatencyInspector()">Обновить</button>
+                <button class="btn sec btn-sm" type="button" onclick="clearLatencyInspector()">Очистить</button>
+              </span>
+            </h3>
+            <div id="xraySummary" class="xray-summary"></div>
+            <div class="xray-legend">
+              <span><i class="xray-dot xray-dot-vad"></i>VAD</span>
+              <span><i class="xray-dot xray-dot-stt"></i>STT</span>
+              <span><i class="xray-dot xray-dot-router"></i>Router</span>
+              <span><i class="xray-dot xray-dot-llm"></i>LLM</span>
+              <span><i class="xray-dot xray-dot-tool"></i>Tool</span>
+              <span><i class="xray-dot xray-dot-tts"></i>TTS</span>
+            </div>
+            <div id="xrayTracesList" class="xray-traces">
+              <div style="color:var(--muted);font-size:13px;">Отправь любую команду — здесь появится таймлайн в миллисекундах и причина выбора маршрута/модели.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="save-bar" id="saveBar">
+  <span style="display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--text-2);">
+    <span class="dot ok" id="dirtyDot"></span>
+    <span id="dirtyTxt">Есть несохранённые изменения</span>
+  </span>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button class="btn sec" type="button" onclick="discardChanges()">Отменить</button>
+    <button class="btn" id="saveBarSaveBtn" type="button" onclick="saveSettings()">Сохранить</button>
+  </div>
+</div>
+<div id="onboardingModal" class="ob-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="ob-box">
+    <div class="ob-head pywebview-drag-region">
+      <div>
+        <div class="ob-eyebrow">Пошаговый мастер настройки</div>
+        <h3 id="obTitle">Добро пожаловать в Пятницу</h3>
+      </div>
+      <div data-no-drag style="display:flex;align-items:center;gap:10px;">
+        <span id="obStepCounter" class="ob-step-counter">Шаг 1 из 6</span>
+        <button type="button" class="btn sec btn-sm" onclick="closeOnboardingWizard(true)">Отменить</button>
+        <button type="button" class="ob-close-btn" onclick="closeOnboardingWizard(true)" title="Закрыть">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="ob-progress-track">
+      <div id="obProgressFill" class="ob-progress-fill" style="width:16%;"></div>
+    </div>
+
+    <div class="ob-step-dots">
+      <button type="button" class="ob-step-dot active" data-ob-step="1" onclick="obGoStep(1)">1. Старт и стиль</button>
+      <button type="button" class="ob-step-dot" data-ob-step="2" onclick="obGoStep(2)">2. Сеть и ИИ</button>
+      <button type="button" class="ob-step-dot" data-ob-step="3" onclick="obGoStep(3)">3. Микрофон и голос</button>
+      <button type="button" class="ob-step-dot" data-ob-step="4" onclick="obGoStep(4)">4. Твой голос</button>
+      <button type="button" class="ob-step-dot" data-ob-step="5" onclick="obGoStep(5)">5. Знакомство</button>
+      <button type="button" class="ob-step-dot" data-ob-step="6" onclick="obGoStep(6)">6. Браузер и старт</button>
+    </div>
+
+    <div class="ob-body">
+      <!-- Step 1: Greeting, Mode & Style -->
+      <div id="obStep1" class="ob-step-pane active" data-ob-step="1">
+        <div class="ob-mode-grid">
+          <button type="button" class="ob-mode-card active" data-ob-mode="full" onclick="obSelectMode('full')">
+            <b>Полная настройка (по шагам)</b>
+            <span>ИИ, проверка микрофона, запись твоего голоса, мини-знакомство и браузер (~4 мин).</span>
+          </button>
+          <button type="button" class="ob-mode-card" data-ob-mode="quick" onclick="obSelectMode('quick')">
+            <b>Быстрый старт (~2 мин)</b>
+            <span>Только ИИ-ключ (или Ollama), проверка микрофона и сразу запуск.</span>
+          </button>
+        </div>
+
+        <div class="ob-row2">
+          <div class="field" style="margin-top:0;">
+            <div class="lbl"><span class="lbl-left">Как тебя зовут?</span></div>
+            <input type="text" id="ob_user_name" placeholder="Например, Алексей">
+          </div>
+          <div class="field" style="margin-top:0;">
+            <div class="lbl"><span class="lbl-left">Имя ассистента</span></div>
+            <input type="text" id="ob_assistant_name" value="Пятница" placeholder="Пятница">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><span class="lbl-left">Стиль и акцент интерфейса</span></div>
+          <div class="ob-theme-grid">
+            <button type="button" class="ob-theme-tile active" data-ob-theme="obsidian" onclick="obSelectTheme('obsidian', '#e4e4e7')">
+              <span class="ob-theme-swatch" style="background:linear-gradient(135deg,#09090b,#e4e4e7);"></span>
+              <div><b>Obsidian</b><span>Глубокое стекло</span></div>
+            </button>
+            <button type="button" class="ob-theme-tile" data-ob-theme="oled" onclick="obSelectTheme('oled', '#38bdf8')">
+              <span class="ob-theme-swatch" style="background:linear-gradient(135deg,#000000,#38bdf8);"></span>
+              <div><b>OLED Ice</b><span>Чёрный и лёд</span></div>
+            </button>
+            <button type="button" class="ob-theme-tile" data-ob-theme="graphite" onclick="obSelectTheme('graphite', '#34d399')">
+              <span class="ob-theme-swatch" style="background:linear-gradient(135deg,#18181c,#34d399);"></span>
+              <div><b>Emerald</b><span>Графит и изумруд</span></div>
+            </button>
+            <button type="button" class="ob-theme-tile" data-ob-theme="frost" onclick="obSelectTheme('frost', '#a78bfa')">
+              <span class="ob-theme-swatch" style="background:linear-gradient(135deg,#282930,#a78bfa);"></span>
+              <div><b>Amethyst</b><span>Дымчатый блюр</span></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Brain / LLM Key & Auto-detected Ollama -->
+      <div id="obStep2" class="ob-step-pane" data-ob-step="2">
+        <div id="obOllamaBanner" class="ob-ollama-banner" style="display:none;">
+          <span id="obOllamaBannerTxt">Найдена локальная Ollama!</span>
+          <button type="button" class="btn sec btn-sm" id="obOllamaApplyBtn" onclick="obApplyDetectedOllama()">Подключить в 1 клик</button>
+        </div>
+
+        <div id="obKeyAlreadySet" class="ob-info-banner" style="display:none;">
+          <span>✓ API-ключ уже настроен — можно оставить как есть или добавить ещё один.</span>
+        </div>
+
+        <div class="field" style="margin-top:0;">
+          <div class="lbl"><span class="lbl-left">Провайдер интеллекта</span></div>
+          <div class="ob-prov-row">
+            <button type="button" class="ob-prov-btn active" data-ob-prov="gemini" onclick="obSelectProvider('gemini')">Gemini</button>
+            <button type="button" class="ob-prov-btn" data-ob-prov="groq" onclick="obSelectProvider('groq')">Groq</button>
+            <button type="button" class="ob-prov-btn" data-ob-prov="openai_compat" onclick="obSelectProvider('openai_compat')">Z.ai / DeepSeek / Ollama</button>
+            <button type="button" class="ob-prov-btn" data-ob-prov="hybrid" onclick="obSelectProvider('hybrid')">Гибрид (2 модели)</button>
+          </div>
+        </div>
+
+        <div id="obHybridBox" class="ob-addon-card" style="display:none;margin-top:10px;">
+          <div class="ob-row2">
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Основная модель</span></div>
+              <select id="ob_hybrid_primary" onchange="obSyncHybridUI()">
+                <option value="gemini">Google Gemini</option>
+                <option value="openai_compat">Z.ai / DeepSeek / Ollama</option>
+                <option value="groq">Groq LPU</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Дополнительная модель</span></div>
+              <select id="ob_hybrid_secondary" onchange="obSyncHybridUI()">
+                <option value="openai_compat">Z.ai / DeepSeek / Ollama</option>
+                <option value="groq">Groq LPU</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="none">Без доп. модели</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="obHybridRoleBox" style="margin-top:8px;">
+            <div class="lbl"><span class="lbl-left">Роль доп. модели</span></div>
+            <select id="ob_hybrid_role" onchange="obSyncHybridUI()">
+              <option value="fallback_only">Только резерв (при ошибке основной)</option>
+              <option value="fast_and_fallback">Быстрый роутер + резерв</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="obCompatFields" style="display:none;margin-top:10px;">
+          <div class="field" style="margin-top:0;margin-bottom:8px;">
+            <div class="lbl"><span class="lbl-left">Пресет провайдера</span></div>
+            <select id="ob_compat_preset" onchange="obOnCompatPresetChange()">
+              <option value="zai">Z.ai (GLM-4.5-Flash · РФ бесплатно без карты)</option>
+              <option value="deepseek">DeepSeek (api.deepseek.com)</option>
+              <option value="openrouter">OpenRouter (openrouter.ai)</option>
+              <option value="openai">OpenAI (api.openai.com)</option>
+              <option value="ollama">Ollama (локально 127.0.0.1:11434)</option>
+              <option value="lmstudio">LM Studio (локально 127.0.0.1:1234)</option>
+              <option value="custom">Свой URL (/v1)</option>
+            </select>
+          </div>
+          <div class="ob-row2">
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Base URL</span></div>
+              <input type="text" id="ob_compat_url" placeholder="https://api.z.ai/api/paas/v4">
+            </div>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Модель</span></div>
+              <input type="text" id="ob_compat_model" placeholder="glm-4.5-flash">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><span class="lbl-left" id="obKeyLabel">API-ключ</span></div>
+          <div class="ob-key-row">
+            <input type="password" id="ob_api_key" placeholder="AIzaSy... (ключ Gemini)" autocomplete="off">
+            <button type="button" class="btn sec btn-sm" onclick="obTestKey()">Проверить</button>
+          </div>
+          <div id="obKeyHint" class="ob-hint">Бесплатный ключ Google AI Studio (aistudio.google.com). В РФ/РБ может потребоваться прокси.</div>
+          <div id="obKeyTestMsg" class="ob-test-msg"></div>
+          <div id="obCompatWarning" style="display:none;margin-top:7px;padding:8px 10px;border-radius:8px;font-size:11.5px;line-height:1.45;"></div>
+        </div>
+
+        <div id="obSecondaryKeyBox" class="field" style="display:none;margin-top:10px;">
+          <div class="lbl"><span class="lbl-left" id="obSecondaryKeyLabel">Ключ дополнительной модели</span></div>
+          <div class="ob-key-row">
+            <input type="password" id="ob_secondary_api_key" placeholder="API-ключ доп. модели" autocomplete="off">
+            <button type="button" class="btn sec btn-sm" onclick="obTestKey('secondary')">Проверить</button>
+          </div>
+          <div id="obSecondaryKeyHint" class="ob-hint"></div>
+          <div id="obSecondaryKeyTestMsg" class="ob-test-msg"></div>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <div class="lbl"><span class="lbl-left">Способ подключения к ИИ (для РФ / VPN)</span></div>
+          <div class="ob-prov-row">
+            <button type="button" class="ob-prov-btn active" data-ob-net="auto" onclick="obSelectNetMode('auto')">Авто / VPN</button>
+            <button type="button" class="ob-prov-btn" data-ob-net="smartdns" onclick="obSelectNetMode('smartdns')">SmartDNS (без VPN)</button>
+            <button type="button" class="ob-prov-btn" data-ob-net="proxy" onclick="obSelectNetMode('proxy')">Прокси (SOCKS5 / HTTP)</button>
+          </div>
+          <div id="obNetModeHint" class="ob-hint">Автоматически подхватит TUN VPN или системный прокси Windows.</div>
+        </div>
+
+        <div id="obSmartDnsBox" class="ob-addon-card" style="display:none;margin-top:10px;">
+          <div class="lbl"><span class="lbl-left">SmartDNS адрес (Авто / DoH / DoT)</span></div>
+          <input type="text" id="ob_smart_dns" class="mono" placeholder="auto (умный подбор) или https://cf.dns-ai.ru/dns-query" oninput="obMarkNetTouched()">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+            <button type="button" class="btn sec btn-sm" onclick="obApplySmartDnsPreset('auto')">Авто-подбор (рекомендуется)</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplySmartDnsPreset('https://cf.dns-ai.ru/dns-query')">DNS-AI (CF)</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplySmartDnsPreset('https://dns.comss.one/dns-query')">Comss DoH</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplySmartDnsPreset('tls://dns.malw.link')">Malw DNS (DoT)</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplySmartDnsPreset('https://dns.dns-ai.ru/dns-query')">DNS-AI</button>
+          </div>
+          <div class="ob-hint">Авто-подбор сам выбирает рабочий SmartDNS для ИИ (Gemini/OpenAI) и голоса (Edge TTS) без VPN. Настройки Windows и браузера не меняет.</div>
+        </div>
+
+        <div id="obProxyDetails" class="ob-addon-card" style="display:none;margin-top:10px;">
+          <div class="lbl"><span class="lbl-left">Прокси (SOCKS5 или HTTP)</span></div>
+          <input type="text" id="ob_proxy" class="mono" placeholder="socks5://127.0.0.1:10808 или http://127.0.0.1:10809" oninput="obMarkProxyTouched()">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;">
+            <button type="button" class="btn sec btn-sm" onclick="obApplyProxyPreset('socks5://127.0.0.1:10808')">v2rayN :10808</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplyProxyPreset('http://127.0.0.1:7890')">Clash :7890</button>
+            <button type="button" class="btn sec btn-sm" onclick="obApplyProxyPreset('http://127.0.0.1:12334')">Hiddify :12334</button>
+          </div>
+          <div class="ob-hint">Используется для обхода блокировок через локальный клиент прокси (v2rayN / Clash / Hiddify).</div>
+        </div>
+      </div>
+
+      <!-- Step 3: Voice & Live Mic Check -->
+      <div id="obStep3" class="ob-step-pane" data-ob-step="3">
+        <div class="field" style="margin-top:0;">
+          <div class="lbl"><span class="lbl-left">Микрофон</span></div>
+          <select id="ob_mic_device"></select>
+          <div class="ob-mic-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span id="obMicMeterStatus" style="font-size:12px;color:var(--text-2);">Нажми кнопку и скажи пару слов, чтобы проверить микрофон</span>
+              <button type="button" class="btn sec btn-sm" id="obBtnMicProbe" onclick="obToggleMicProbe()">Проверить микрофон</button>
+            </div>
+            <div class="ob-mic-meter"><div id="obMicMeterFill" class="ob-mic-meter-fill"></div></div>
+          </div>
+          <div class="ob-hint">Если оставишь «Системный микрофон по умолчанию», Пятница сама переключится при подключении наушников с микрофоном.</div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><span class="lbl-left">Как слушаешь звук?</span></div>
+          <input type="hidden" id="ob_audio_mode" value="headphones">
+          <div class="ob-seg-row">
+            <button type="button" class="ob-audio-btn active" data-ob-audio="headphones" onclick="obSelectAudioMode('headphones')">Наушники (быстрее реакция)</button>
+            <button type="button" class="ob-audio-btn" data-ob-audio="speakers" onclick="obSelectAudioMode('speakers')">Колонки (защита от эха)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><span class="lbl-left">Распознавание речи (STT / стриминг)</span></div>
+          <select id="ob_stt_provider" onchange="obSyncSttProviderUI()">
+            <option value="gigaam">GigaAM-v4 (локально, уже встроен — рекомендуется)</option>
+            <option value="deepgram">Deepgram Nova-3 (облако, нужен ключ)</option>
+            <option value="google_live">Google Live (через ключ Gemini)</option>
+          </select>
+          <div id="obSttHint" class="ob-hint">GigaAM-v4 работает локально на ПК — быстро, бесплатно и без VPN.</div>
+          <div id="obDeepgramBox" class="ob-addon-card" style="display:none;margin-top:8px;">
+            <div class="lbl"><span class="lbl-left">Deepgram Nova-3 API-ключ</span><span class="status-tag" id="obBadgeDgKey">Не задан</span></div>
+            <input type="password" id="ob_deepgram_api_key" placeholder="Deepgram API Key" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="lbl"><span class="lbl-left">Синтез речи (TTS)</span></div>
+          <div class="ob-key-row">
+            <select id="ob_tts_engine" style="flex:1;" onchange="obSyncTtsEngineUI()">
+              <option value="edge">Edge TTS (бесплатно, естественный голос)</option>
+              <option value="fish">Fish Audio (свой клон голоса)</option>
+              <option value="gemini">Gemini Native Audio</option>
+            </select>
+            <button type="button" class="btn sec btn-sm" onclick="obGreetTest()">Поздороваться</button>
+          </div>
+          <div id="obTtsHint" class="ob-hint">Edge TTS работает сразу из коробки без доп. ключей.</div>
+          <div id="obFishAudioBox" class="ob-addon-card" style="display:none;margin-top:10px;">
+            <div class="lbl"><span class="lbl-left">Fish Audio — ключ и голос</span><span class="status-tag" id="obBadgeFishKey">Не задан</span></div>
+            <input type="password" id="ob_fish_api_key" placeholder="Fish Audio API Key" autocomplete="off" style="margin-bottom:7px;">
+            <input type="text" id="ob_fish_voice_id" placeholder="Reference / Voice ID с fish.audio (опц.)" style="margin-bottom:7px;">
+            <select id="ob_fish_model">
+              <option value="s2.1-pro-free">s2.1-pro-free (бесплатный тир)</option>
+              <option value="s2.1-pro">s2.1-pro (платный)</option>
+              <option value="s2-pro">s2-pro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Owner Voiceprint Enrollment (Optional) -->
+      <div id="obStep4" class="ob-step-pane" data-ob-step="4">
+        <div class="ob-addon-card">
+          <div class="ob-addon-head">
+            <div>
+              <b>Запись твоего голоса (Voiceprint)</b>
+              <div class="ob-hint" style="margin-top:3px;">Чтобы Пятница откликалась только на тебя, а не на голоса из видео, фильмов или друзей рядом.</div>
+            </div>
+            <span id="obVpBadge" class="status-tag">Опционально</span>
+          </div>
+
+          <div id="obVpLivePanel" style="margin-top:12px;">
+            <div id="obVpTitle" style="font-size:13px;font-weight:600;color:var(--text);">Готово к записи (5 коротких фраз по ~3–4 сек)</div>
+            <div id="obVpPhrase" style="display:none;margin:10px 0;padding:12px 14px;border-radius:10px;background:rgba(167,139,250,0.09);border:1px solid rgba(167,139,250,0.3);font-size:15px;font-weight:600;color:var(--text);"></div>
+            <div class="ob-mic-meter" style="margin:10px 0 8px;"><div id="obVpBar" class="ob-mic-meter-fill"></div></div>
+            <div id="obVpMsg" style="font-size:12px;color:var(--muted);min-height:18px;">Нажми «Начать запись голоса» — можно пропустить и настроить позже.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+              <button type="button" class="btn btn-sm" id="obBtnVpStart" onclick="obStartVp()">Начать запись голоса</button>
+              <button type="button" class="btn sec btn-sm" id="obBtnVpStep" onclick="obStepVp()" style="display:none;">Записать шаг</button>
+              <button type="button" class="btn sec btn-sm" id="obBtnVpFinish" onclick="obFinishVp()" style="display:none;">Завершить сейчас</button>
+              <button type="button" class="btn danger btn-sm" id="obBtnVpCancel" onclick="obCancelVp()" style="display:none;">Отменить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Personal Profile Interview (Optional, 0 tokens) -->
+      <div id="obStep5" class="ob-step-pane" data-ob-step="5">
+        <div class="ob-addon-card">
+          <b>Короткое знакомство (0 токенов)</b>
+          <div class="ob-hint" style="margin-top:2px;margin-bottom:10px;">Заполни то, чем хочешь поделиться — Пятница сразу соберёт аккуратный профиль <code>profile.md</code> (до 700 знаков).</div>
+          <div class="ob-row2">
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Стиль общения</span></div>
+              <select id="ob_pi_tone">
+                <option value="concise">Краткий и чёткий</option>
+                <option value="friendly">Дружелюбный и тёплый</option>
+                <option value="witty">С лёгким юмором</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Город</span></div>
+              <input type="text" id="ob_pi_city" placeholder="Например: Москва">
+            </div>
+          </div>
+          <div class="ob-row2" style="margin-top:8px;">
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Занятия и интересы</span></div>
+              <input type="text" id="ob_pi_occupation" placeholder="Например: код, игры, фильмы">
+            </div>
+            <div class="field" style="margin-top:0;">
+              <div class="lbl"><span class="lbl-left">Любимые сайты (кино / музыка)</span></div>
+              <input type="text" id="ob_pi_media_sites" placeholder="Например: Кинопоиск, YouTube, Spotify">
+            </div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <div class="lbl"><span class="lbl-left">Чего избегать в ответах</span></div>
+            <input type="text" id="ob_pi_avoid" placeholder="Например: длинных лекций и лишних вопросов">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;">
+            <span style="font-size:11.5px;color:var(--muted);">Предпросмотр (сохранится при нажатии «Готово»):</span>
+            <button type="button" class="btn sec btn-sm" onclick="obPreviewProfile()">Собрать профиль</button>
+          </div>
+          <textarea id="ob_pi_preview" style="margin-top:6px;min-height:84px;font-size:12px;" placeholder="# О пользователе... (необязательно)"></textarea>
+        </div>
+      </div>
+
+      <!-- Step 6: Browser Extension, Services & Quick Try -->
+      <div id="obStep6" class="ob-step-pane" data-ob-step="6">
+        <div class="ob-addon-card">
+          <div class="ob-addon-head">
+            <div>
+              <b>Расширение для браузера (Chrome / Brave / Edge)</b>
+              <div class="ob-hint" style="margin-top:2px;">Нужно для управления плеерами, сериями, вкладками и формой.</div>
+            </div>
+            <span id="obExtStatusBadge" class="status-tag">Не подключено</span>
+          </div>
+          <ol class="ob-ext-steps">
+            <li>Открой <code>chrome://extensions</code> и включи <b>Режим разработчика</b>.</li>
+            <li>Нажми <b>Загрузить распакованное</b> и выбери папку <code id="obExtPathTxt">browser_extension</code>.</li>
+            <li>Открой любой сайт — значок поменяется на <b>✓ Подключено</b>.</li>
+          </ol>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn sec btn-sm" onclick="obOpenExtensionFolder()">Открыть папку browser_extension</button>
+            <button type="button" class="btn sec btn-sm" onclick="obCopyExtPath()">Скопировать путь</button>
+          </div>
+        </div>
+
+        <div class="ob-row2" style="margin-top:12px;">
+          <div class="field" style="margin-top:0;">
+            <div class="lbl"><span class="lbl-left">Основной музыкальный сервис</span></div>
+            <select id="ob_music_primary">
+              <option value="spotify">Spotify</option>
+              <option value="yandex_music">Яндекс Музыка</option>
+              <option value="youtube_music">YouTube Music</option>
+              <option value="vk_music">VK Музыка</option>
+              <option value="apple_music">Apple Music</option>
+              <option value="soundcloud">SoundCloud</option>
+            </select>
+          </div>
+          <div class="field" id="obEngineerBox" style="margin-top:0;">
+            <div class="lbl"><span class="lbl-left">Фоновый инженер</span></div>
+            <select id="ob_engineer_backend"></select>
+          </div>
+        </div>
+        <div id="obEngineerHint" class="ob-hint"></div>
+
+        <div style="margin-top:14px;">
+          <div class="lbl"><span class="lbl-left">Попробуй прямо сейчас (сохранит настройки и запустит команду):</span></div>
+          <div class="ob-try-grid">
+            <button type="button" class="ob-try-btn" onclick="obFinishAndTry('Что ты умеешь?')">
+              <b>«Что ты умеешь?»</b>
+              <span>Покажет все готовые модули на этом ПК</span>
+            </button>
+            <button type="button" class="ob-try-btn" onclick="obFinishAndTry('Какая загрузка процессора и памяти сейчас?')">
+              <b>«Состояние ПК»</b>
+              <span>Проверит CPU и оперативку</span>
+            </button>
+            <button type="button" class="ob-try-btn" onclick="obFinishAndTry('Какая сейчас погода?')">
+              <b>«Погода»</b>
+              <span>Быстрый локальный ответ без браузера</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ob-foot">
+      <button type="button" class="btn sec btn-sm" onclick="closeOnboardingWizard(true)">Настрою сам позже</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn sec btn-sm" id="obBtnPrev" onclick="obPrevStep()" style="visibility:hidden;">← Назад</button>
+        <button type="button" class="btn sec btn-sm" id="obBtnSkipStep" onclick="obNextStep()" style="display:none;">Пропустить шаг</button>
+        <button type="button" class="btn btn-sm" id="obBtnNext" onclick="obNextStep()">Далее →</button>
+        <button type="button" class="btn btn-sm" id="obBtnFinish" onclick="obFinish()" style="display:none;">Готово — начать!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cmdPaletteOverlay" class="cmd-palette-backdrop" style="display:none;" onclick="if(event.target===this) closeCommandPalette()">
+  <div class="cmd-palette-box" role="dialog" aria-label="Поиск">
+    <div class="cmd-palette-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="cmdPaletteInput" placeholder="Поиск..." autocomplete="off">
+      <span class="cmd-palette-esc">Esc</span>
+    </div>
+    <div id="cmdPaletteResults" class="cmd-palette-results"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Сохранено</div>
+
+<script>
+(function(){
+  var sent = 0;
+  function reportErr(kind, message, source, line) {
+    if (sent >= 5) return;
+    sent++;
+    try {
+      fetch('/api/client_error', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Friday-Token': window.__FRIDAY_TOKEN__ || ''
+        },
+        body: JSON.stringify({
+          kind: String(kind || 'js_error'),
+          message: String(message || ''),
+          source: String(source || ''),
+          line: Number(line || 0)
+        }),
+        keepalive: true
+      }).catch(function(){});
+    } catch (_e) {}
+  }
+  window.addEventListener('error', function(ev) {
+    reportErr('window_error', ev && ev.message ? ev.message : 'Script error', ev && ev.filename ? ev.filename : '', ev && ev.lineno ? ev.lineno : 0);
+  });
+  window.addEventListener('unhandledrejection', function(ev) {
+    var reason = ev && ev.reason ? (ev.reason.stack || ev.reason.message || String(ev.reason)) : 'Unhandled promise rejection';
+    reportErr('unhandled_rejection', reason, '', 0);
+  });
+  function showBootErrorBanner() {
+    if (document.getElementById('panelBootErrorBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'panelBootErrorBanner';
+    bar.style.cssText = 'position:fixed;top:38px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#18181b;border:1px solid #ef4444;color:#fafafa;font-size:13px;box-shadow:0 16px 40px rgba(0,0,0,0.65);';
+    var msg = document.createElement('span');
+    msg.textContent = 'Скрипт панели не загрузился';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = 'Перезагрузить';
+    btn.style.cssText = 'padding:5px 11px;border:none;border-radius:8px;background:#fafafa;color:#09090b;font-weight:600;cursor:pointer;';
+    btn.onclick = function() { location.replace('/?v=' + Date.now()); };
+    bar.appendChild(msg);
+    bar.appendChild(btn);
+    (document.body || document.documentElement).appendChild(bar);
+  }
+  function scheduleBootCheck() {
+    setTimeout(function() {
+      if (window.__FRIDAY_PANEL_READY__) return;
+      reportErr('boot_timeout', 'Panel script did not finish initializing within 2500ms', location.href, 0);
+      var retried = '';
+      try { retried = sessionStorage.getItem('friday_boot_retry') || ''; } catch (_e) {}
+      if (!retried) {
+        try { sessionStorage.setItem('friday_boot_retry', '1'); } catch (_e) {}
+        location.replace('/?v=' + Date.now());
+        return;
+      }
+      showBootErrorBanner();
+    }, 2500);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleBootCheck, { once: true });
+  } else {
+    scheduleBootCheck();
+  }
+})();
+</script>
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

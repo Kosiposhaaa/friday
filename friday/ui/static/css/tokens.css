@@ -1,0 +1,212 @@
+:root {
+  --bg: #09090b;
+  --win-rgb: 9, 9, 11;
+  --win-alpha: 0.72;
+  --side: rgba(14, 14, 17, var(--side-alpha, 0.76));
+  --card: rgba(24, 24, 29, var(--card-alpha, 0.58));
+  --card-hi: rgba(34, 34, 41, 0.78);
+  --surface: rgba(255, 255, 255, 0.045);
+  --input: rgba(11, 11, 14, 0.82);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-mid: rgba(255, 255, 255, 0.14);
+  --border-hi: rgba(255, 255, 255, 0.24);
+  --text: #f4f4f5;
+  --text-2: #a1a1aa;
+  --muted: #71717a;
+  --ice: #e4e4e7;
+  --ice-soft: rgba(255, 255, 255, 0.08);
+  --a1: #e4e4e7;
+  --a2: #a1a1aa;
+  --a3: #71717a;
+  --btn-text: #09090b;
+  --grad: linear-gradient(135deg, var(--a1), var(--a2));
+  --accent-soft: color-mix(in srgb, var(--a1) 14%, transparent);
+  --accent-border: color-mix(in srgb, var(--a1) 36%, rgba(255, 255, 255, 0.14));
+  --glow: 0 0 0 1px color-mix(in srgb, var(--a1) 34%, transparent), 0 8px 28px color-mix(in srgb, var(--a1) 18%, transparent);
+  --glass-blur: 26px;
+  --glow-opacity: 0.28;
+  --card-alpha: 0.58;
+  --side-alpha: 0.76;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --err: #ef4444;
+  --r-lg: 18px;
+  --r-md: 12px;
+  --r-sm: 10px;
+}
+
+[data-theme="oled"] {
+  --bg: #000000;
+  --win-rgb: 0, 0, 0;
+  --side: rgba(7, 7, 9, var(--side-alpha, 0.88));
+  --card: rgba(14, 14, 17, var(--card-alpha, 0.74));
+  --card-hi: rgba(24, 24, 29, 0.88);
+  --input: rgba(5, 5, 7, 0.92);
+  --border: rgba(255, 255, 255, 0.075);
+}
+
+[data-theme="graphite"] {
+  --bg: #121215;
+  --win-rgb: 18, 18, 21;
+  --side: rgba(22, 22, 27, var(--side-alpha, 0.82));
+  --card: rgba(32, 32, 38, var(--card-alpha, 0.68));
+  --card-hi: rgba(42, 42, 50, 0.84);
+  --input: rgba(17, 17, 21, 0.84);
+  --border: rgba(255, 255, 255, 0.105);
+}
+
+[data-theme="frost"] {
+  --bg: #101114;
+  --win-rgb: 16, 17, 22;
+  --side: rgba(28, 29, 34, var(--side-alpha, 0.62));
+  --card: rgba(42, 43, 50, var(--card-alpha, 0.44));
+  --card-hi: rgba(56, 57, 66, 0.60);
+  --input: rgba(18, 19, 24, 0.72);
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  height: 100%;
+  overflow: hidden;
+  line-height: 1.48;
+  font-family: 'Inter', 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+html.is-desktop-app,
+html:has(body.is-desktop-app) {
+  background: transparent !important;
+}
+
+html.is-desktop-app body,
+body.is-desktop-app {
+  background: rgba(var(--win-rgb, 9, 9, 11), var(--win-alpha, 0.60)) !important;
+}
+
+html.is-desktop-app .shell {
+  opacity: 0;
+  transform: translateX(-20px) scale(0.985);
+  transform-origin: left center;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.is-desktop-app.win-entered .shell {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 781px) {
+  html.is-desktop-app .sidebar {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  html.is-desktop-app.win-entered .sidebar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+code,
+pre,
+textarea#profile_md,
+.mono {
+  font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--a1) 34%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--a1) 80%, #fff);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* Subtle GPU-Friendly Radial Ambient Background (zero filter:blur overhead) */
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(62% 50% at 14% 6%, color-mix(in srgb, var(--a1) 18%, transparent) 0%, transparent 72%),
+    radial-gradient(56% 48% at 88% 18%, color-mix(in srgb, var(--a2) 14%, transparent) 0%, transparent 74%),
+    radial-gradient(64% 46% at 48% 98%, color-mix(in srgb, var(--a1) 10%, transparent) 0%, transparent 74%);
+  opacity: calc(0.28 + var(--glow-opacity, 0.28) * 1.15);
+  transition: opacity 0.25s ease;
+}
+
+.bg-fx .stars,
+.bg-fx .grid-lines,
+.bg-fx .blob {
+  display: none;
+}
+
+.bg-fx .vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.56) 100%);
+}
+
+html.is-desktop-app .bg-fx .vignette,
+body.is-desktop-app .bg-fx .vignette {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .bg-fx * {
+    animation: none !important;
+  }
+}
