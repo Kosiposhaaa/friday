@@ -31,6 +31,7 @@ class NewFeaturesTest(unittest.TestCase):
             patch.object(sc, "read_clipboard_text", side_effect=_fake_read),
             patch.object(sc, "write_clipboard_text", side_effect=_fake_write),
             patch.object(sc, "_CLIPBOARD_HISTORY", []),
+            patch("friday.core.tools_facade._read_selected_text", return_value={"status": "empty", "text": ""}),
         ):
             # 1. Empty clipboard
             empty_res = sc.transform_clipboard_text("исправь ошибки")
@@ -1223,7 +1224,15 @@ class NewFeaturesTest(unittest.TestCase):
             "bad = [m for m in ('vosk', 'scipy', 'openwakeword', 'pytgcalls', 'ntgcalls') if m in sys.modules]\n"
             "assert not bad, f'leaked heavy modules: {bad}'\n"
         )
-        proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+        proc = subprocess.run(
+            [sys.executable, "-c", code],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
 
     def test_wave3_ram_voiceprint_ort_gigaam_idle_and_lazy_telethon(self) -> None:
@@ -1276,7 +1285,15 @@ class NewFeaturesTest(unittest.TestCase):
             "bad = [m for m in ('telethon', 'sherpa_onnx', 'vosk', 'scipy', 'openwakeword', 'pytgcalls', 'ntgcalls') if m in sys.modules]\n"
             "assert not bad, f'leaked heavy modules: {bad}'\n"
         )
-        proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+        proc = subprocess.run(
+            [sys.executable, "-c", code],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30,
+            check=False,
+        )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr or proc.stdout)
 
     def test_gigaam_stays_hot_by_default_and_dg_live_allows_short_wake_vp(self) -> None:

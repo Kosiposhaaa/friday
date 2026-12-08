@@ -207,7 +207,7 @@ def build_openai_tools_schema(tools: list[Callable[..., Any]]) -> list[dict[str,
         return cached
 
     schemas: list[dict[str, Any]] = []
-    for fn, active_actions in zip(tools, actions_by_tool):
+    for fn, active_actions in zip(tools, actions_by_tool, strict=True):
         sig = inspect.signature(fn)
         try:
             hints = get_type_hints(fn)

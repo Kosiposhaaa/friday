@@ -7,10 +7,8 @@ import html
 import re
 import time
 from typing import Any
-from urllib.parse import urlparse
 
 import segno
-import socks
 
 from friday.config import get_assistant_name, get_ayugram_away_signature
 from friday.network import build_telethon_client_proxy_kwargs, build_telethon_proxy

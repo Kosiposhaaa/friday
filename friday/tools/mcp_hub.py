@@ -464,7 +464,10 @@ class McpHubManager:
                 if not url:
                     raise ValueError("Не указан URL для SSE MCP-сервера.")
                 hdrs = {str(k): str(v) for k, v in (cfg.get("headers") or {}).items() if v}
-                sse_factory = lambda **kw: httpx2.AsyncClient(**{**kw, **get_httpx_client_kwargs(url)})
+
+                def sse_factory(**kw: Any) -> httpx2.AsyncClient:
+                    return httpx2.AsyncClient(**{**kw, **get_httpx_client_kwargs(url)})
+
                 streams = await stack.enter_async_context(
                     sse_client(url, headers=hdrs or None, timeout=15.0, httpx_client_factory=sse_factory)
                 )

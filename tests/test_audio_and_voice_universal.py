@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import threading
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 import wave
 
 import numpy as np

@@ -6,18 +6,29 @@ on:
   pull_request:
     branches: [main, master]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: windows-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Set up Python 3.12
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
           cache: "pip"
 
       - name: Set up Node.js 20
@@ -28,18 +39,257 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt ruff
+          pip install -r requirements.lock ruff
+          python -c "from openwakeword.utils import download_models; download_models(['hey_jarvis'])"
 
       - name: Lint (ruff)
+        if: matrix.shard == 0
         run: ruff check friday plugins tests
 
       - name: Compile check
+        if: matrix.shard == 0
         run: python -m compileall -q friday plugins
 
       - name: Check bundled Web Panel JS
+        if: matrix.shard == 0
         run: |
           python -c "import pathlib; pathlib.Path('cache').mkdir(exist_ok=True); from friday.ui.web_panel import _build_panel_js_bundle; pathlib.Path('cache/_ci_bundle.mjs').write_bytes(_build_panel_js_bundle())"
           node --check cache/_ci_bundle.mjs
 
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -t . -v
+      - name: Run unit tests (shard ${{ matrix.shard }}/4)
+        timeout-minutes: 4
+        shell: pwsh
+        env:
+          PYTHONUNBUFFERED: "1"
+          PYTHONUTF8: "1"
+          PYTHONPATH: ".;cache/_ci_site"
+        run: |
+          New-Item -ItemType Directory -Force -Path cache/_ci_site | Out-Null
+          @'
+          import faulthandler
+          import os
+
+          if os.environ.get("FRIDAY_CI_CHILD_WATCHDOG") == "1":
+              faulthandler.dump_traceback_later(22, repeat=False, exit=True)
+          '@ | Set-Content -Path cache/_ci_site/sitecustomize.py -Encoding UTF8
+          @'
+          import faulthandler
+          import os
+          import pathlib
+          import sys
+          import time
+          import unittest
+
+          faulthandler.enable(all_threads=True)
+
+          import friday.voice.audio_devices as _ad
+          import friday.voice.listener as _vl
+          import friday.tools.audio_control as _ac
+          import friday.tools.smtc_bridge as _smtc
+          import friday.ui.panel_routes.state_settings as _ss
+
+          _ad.get_default_audio_endpoint = lambda flow="render": ("", "")
+          _vl.list_input_devices = lambda: []
+          _ss.list_input_devices = lambda: []
+          _ac.list_audio_apps = lambda: {"status": "ok", "apps": [], "count": 0}
+          _ss.list_audio_apps = lambda: {"status": "ok", "apps": [], "count": 0}
+          _smtc._fetch_smtc_sessions_uncached = lambda: []
+
+          os.environ["FRIDAY_CI_CHILD_WATCHDOG"] = "1"
+
+
+          class _WatchdogResult(unittest.TextTestResult):
+              def startTest(self, test):
+                  self._t0 = time.monotonic()
+                  self.stream.write(f"RUN  {test.id()}\n")
+                  self.stream.flush()
+                  faulthandler.dump_traceback_later(40, repeat=False, exit=True)
+                  super().startTest(test)
+
+              def stopTest(self, test):
+                  faulthandler.cancel_dump_traceback_later()
+                  super().stopTest(test)
+
+              def addSuccess(self, test):
+                  dt = time.monotonic() - self._t0
+                  self.stream.write(f"  OK ({dt:.2f}s)\n")
+                  self.stream.flush()
+                  super().addSuccess(test)
+
+              def addError(self, test, err):
+                  dt = time.monotonic() - self._t0
+                  self.stream.write(f"  ERR ({dt:.2f}s)\n")
+                  self.stream.flush()
+                  super().addError(test, err)
+
+              def addFailure(self, test, err):
+                  dt = time.monotonic() - self._t0
+                  self.stream.write(f"  FAIL ({dt:.2f}s)\n")
+                  self.stream.flush()
+                  super().addFailure(test, err)
+
+              def addSkip(self, test, reason):
+                  self.stream.write(f"  SKIP ({reason})\n")
+                  self.stream.flush()
+                  super().addSkip(test, reason)
+
+
+          shard_idx = int(sys.argv[1])
+          shard_cnt = int(sys.argv[2])
+          all_files = sorted(p.name for p in pathlib.Path("tests").glob("test_*.py"))
+          my_files = [f for i, f in enumerate(all_files) if i % shard_cnt == shard_idx]
+          print(f"Shard {shard_idx}/{shard_cnt}: {len(my_files)} files -> {my_files}", flush=True)
+
+          faulthandler.dump_traceback_later(30, repeat=False, exit=True)
+          suite = unittest.TestSuite()
+          loader = unittest.defaultTestLoader
+          for fname in my_files:
+              suite.addTests(loader.discover("tests", pattern=fname, top_level_dir="."))
+          faulthandler.cancel_dump_traceback_later()
+
+          res = unittest.TextTestRunner(verbosity=0, stream=sys.stdout, resultclass=_WatchdogResult).run(suite)
+          sys.stdout.flush()
+          sys.stderr.flush()
+          os._exit(0 if res.wasSuccessful() else 1)
+          '@ | Set-Content -Path cache/_ci_runner.py -Encoding UTF8
+          @'
+          import ctypes
+          import ctypes.wintypes as wt
+          import os
+          import pathlib
+          import subprocess
+          import sys
+
+          for fd in (0, 1, 2):
+              try:
+                  os.set_inheritable(fd, False)
+              except Exception:
+                  pass
+
+          k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+
+
+          class IO_COUNTERS(ctypes.Structure):
+              _fields_ = [
+                  (name, ctypes.c_uint64)
+                  for name in (
+                      "ReadOperationCount",
+                      "WriteOperationCount",
+                      "OtherOperationCount",
+                      "ReadTransferCount",
+                      "WriteTransferCount",
+                      "OtherTransferCount",
+                  )
+              ]
+
+
+          class JOBOBJECT_BASIC_LIMIT_INFORMATION(ctypes.Structure):
+              _fields_ = [
+                  ("PerProcessUserTimeLimit", ctypes.c_int64),
+                  ("PerJobUserTimeLimit", ctypes.c_int64),
+                  ("LimitFlags", wt.DWORD),
+                  ("MinimumWorkingSetSize", ctypes.c_size_t),
+                  ("MaximumWorkingSetSize", ctypes.c_size_t),
+                  ("ActiveProcessLimit", wt.DWORD),
+                  ("Affinity", ctypes.c_size_t),
+                  ("PriorityClass", wt.DWORD),
+                  ("SchedulingClass", wt.DWORD),
+              ]
+
+
+          class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(ctypes.Structure):
+              _fields_ = [
+                  ("BasicLimitInformation", JOBOBJECT_BASIC_LIMIT_INFORMATION),
+                  ("IoInfo", IO_COUNTERS),
+                  ("ProcessMemoryLimit", ctypes.c_size_t),
+                  ("JobMemoryLimit", ctypes.c_size_t),
+                  ("PeakProcessMemoryUsed", ctypes.c_size_t),
+                  ("PeakJobMemoryUsed", ctypes.c_size_t),
+              ]
+
+
+          k32.CreateJobObjectW.restype = wt.HANDLE
+          k32.CreateJobObjectW.argtypes = [wt.LPVOID, wt.LPCWSTR]
+          k32.SetInformationJobObject.restype = wt.BOOL
+          k32.SetInformationJobObject.argtypes = [wt.HANDLE, ctypes.c_int, wt.LPVOID, wt.DWORD]
+          k32.AssignProcessToJobObject.restype = wt.BOOL
+          k32.AssignProcessToJobObject.argtypes = [wt.HANDLE, wt.HANDLE]
+          k32.TerminateJobObject.restype = wt.BOOL
+          k32.TerminateJobObject.argtypes = [wt.HANDLE, wt.UINT]
+          k32.CloseHandle.restype = wt.BOOL
+          k32.CloseHandle.argtypes = [wt.HANDLE]
+
+          hjob = k32.CreateJobObjectW(None, None)
+          if hjob:
+              info = JOBOBJECT_EXTENDED_LIMIT_INFORMATION()
+              info.BasicLimitInformation.LimitFlags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+              k32.SetInformationJobObject(hjob, 9, ctypes.byref(info), ctypes.sizeof(info))
+
+          shard_idx = sys.argv[1]
+          out_path = pathlib.Path(f"cache/ci_out_{shard_idx}.log")
+          err_path = pathlib.Path(f"cache/ci_err_{shard_idx}.log")
+          out_path.unlink(missing_ok=True)
+          err_path.unlink(missing_ok=True)
+
+          rc = 1
+          ok_assign = 0
+          f_out = out_path.open("wb")
+          f_err = err_path.open("wb")
+          p = None
+          try:
+              cflags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
+              p = subprocess.Popen(
+                  [sys.executable, "-u", "cache/_ci_runner.py", shard_idx, "4"],
+                  stdin=subprocess.DEVNULL,
+                  stdout=f_out,
+                  stderr=f_err,
+                  creationflags=cflags,
+              )
+              if hjob:
+                  ok_assign = int(bool(k32.AssignProcessToJobObject(hjob, int(p._handle))))
+              try:
+                  rc = p.wait(timeout=90)
+              except subprocess.TimeoutExpired:
+                  print(
+                      f"::error::CI shard {shard_idx}/4 exceeded 90s wall-clock limit (PID {p.pid})",
+                      flush=True,
+                  )
+                  rc = 124
+          finally:
+              if p is not None:
+                  try:
+                      import psutil
+
+                      proc = psutil.Process(p.pid)
+                      for ch in proc.children(recursive=True):
+                          try:
+                              ch.kill()
+                          except Exception:
+                              pass
+                  except Exception:
+                      pass
+                  try:
+                      p.kill()
+                  except Exception:
+                      pass
+              if hjob:
+                  k32.TerminateJobObject(hjob, 1)
+                  k32.CloseHandle(hjob)
+              f_out.close()
+              f_err.close()
+
+          print(f"=== CI SHARD {shard_idx}/4 EXIT CODE: {rc} (job_assigned={ok_assign}) ===", flush=True)
+          if out_path.is_file():
+              lines = out_path.read_text(encoding="utf-8", errors="replace").splitlines()
+              tail = 40 if rc == 0 else 200
+              print(f"=== STDOUT (last {min(tail, len(lines))} of {len(lines)} lines) ===", flush=True)
+              for line in lines[-tail:]:
+                  print(line, flush=True)
+          if err_path.is_file():
+              err_txt = err_path.read_text(encoding="utf-8", errors="replace").strip()
+              if err_txt:
+                  print("=== STDERR ===", flush=True)
+                  print(err_txt, flush=True)
+          sys.exit(rc)
+          '@ | Set-Content -Path cache/_ci_supervisor.py -Encoding UTF8
+          python -u cache/_ci_supervisor.py ${{ matrix.shard }}

@@ -143,7 +143,7 @@ class LlmUniversalTests(unittest.TestCase):
                 api_key="",
                 model="qwen2.5:14b",
             )
-            res_chat = oc.openai_compat_chat_completion(
+            oc.openai_compat_chat_completion(
                 [{"role": "user", "content": "привет"}],
                 tools=None,
                 base_url="http://127.0.0.1:11434/v1",

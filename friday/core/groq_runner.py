@@ -7,16 +7,12 @@ import time
 from typing import Any
 
 from friday.config import (
-    get_assistant_gender,
-    get_assistant_name,
     get_groq_api_key,
     get_groq_model,
     get_hybrid_primary,
     get_hybrid_secondary,
     get_hybrid_secondary_role,
     get_llm_provider,
-    get_reply_style,
-    get_ui_language,
 )
 from friday.core.agent_prompts import build_compact_tool_prompt
 from friday.core.groq_client import build_openai_tools_schema, groq_chat_completion

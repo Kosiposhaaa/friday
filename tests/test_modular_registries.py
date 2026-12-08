@@ -175,8 +175,10 @@ class ModularRegistriesTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, "-c", probe],
             cwd=str(Path(__file__).resolve().parent.parent),
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=20,
         )
         self.assertEqual(proc.returncode, 0, msg=f"stderr:\n{proc.stderr}\nstdout:\n{proc.stdout}")
@@ -195,8 +197,10 @@ class ModularRegistriesTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, "-c", probe],
             cwd=str(Path(__file__).resolve().parent.parent),
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=20,
         )
         self.assertEqual(proc.returncode, 0, msg=f"stderr:\n{proc.stderr}\nstdout:\n{proc.stdout}")

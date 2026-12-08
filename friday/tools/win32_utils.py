@@ -53,9 +53,9 @@ def get_monitor_ltrb_for_hwnd(hwnd: int) -> tuple[int, int, int, int] | None:
         info = win32api.GetMonitorInfo(hmon)
         mon = info.get("Monitor") if isinstance(info, dict) else None
         if isinstance(mon, (tuple, list)) and len(mon) == 4:
-            l, t, r, b = int(mon[0]), int(mon[1]), int(mon[2]), int(mon[3])
-            if (r - l) > 100 and (b - t) > 100:
-                return l, t, r, b
+            left, top, right, bottom = int(mon[0]), int(mon[1]), int(mon[2]), int(mon[3])
+            if (right - left) > 100 and (bottom - top) > 100:
+                return left, top, right, bottom
     except Exception:
         pass
     return None

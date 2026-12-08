@@ -46,10 +46,12 @@ def _rmtree_force(path: Path) -> None:
 def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["git", "-C", str(repo), *args],
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         encoding="utf-8",
         errors="replace",
+        timeout=20,
         check=True,
     )
 

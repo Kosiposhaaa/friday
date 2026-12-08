@@ -1154,13 +1154,15 @@ class CoreRegressionsTest(unittest.TestCase):
             self.assertEqual(saved["profile_version"], VOICEPRINT_PROFILE_VERSION)
             self.assertFalse(eng_leg.status()["needs_reenroll"])
 
-            # Explicit use_vad=True must reject pure white noise via Silero VAD
+            # Explicit use_vad=True must reject pure white noise via Silero VAD (when silero_vad.onnx is present)
+            from friday.voice.wake_vad import create_silero_vad as _create_silero_vad
+
             try:
-                from openwakeword.vad import VAD as _OwwVad  # noqa: F401
+                _vad_probe = _create_silero_vad()
             except Exception:
-                _OwwVad = None
-            if _OwwVad is not None:
-                eng_vad = VoiceprintEngine(model_path=mf, data_path=df, extractor=_DummyExtractor(), use_vad=True)
+                _vad_probe = None
+            if _vad_probe is not None:
+                eng_vad = VoiceprintEngine(model_path=mf, data_path=df, extractor=_DummyExtractor(), use_vad=True, vad=_vad_probe)
                 rng = _np.random.default_rng(9)
                 white_noise = _np.clip(rng.normal(0.0, 0.08, 16000 * 3) * 32767.0, -32768, 32767).astype(_np.int16).tobytes()
                 matched_n, score_n, reason_n = eng_vad.verify_pcm(white_noise, threshold=0.58)

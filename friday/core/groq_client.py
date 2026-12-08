@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
-import inspect
 import re
 import threading
 from typing import Any
-from collections.abc import Callable
 
 import httpx2
 
 from friday.config import GROQ_FALLBACK_MODELS, get_groq_api_key, get_groq_model
-from friday.core.tool_specs import build_all_compact_tool_docs, build_openai_tools_schema
+from friday.core.tool_specs import (
+    build_all_compact_tool_docs,
+    build_openai_tools_schema as build_openai_tools_schema,
+)
 from friday.network import get_httpx_client_kwargs
 
 _GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions"

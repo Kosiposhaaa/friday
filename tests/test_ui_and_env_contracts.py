@@ -185,7 +185,7 @@ class UiAndEnvContractTests(unittest.TestCase):
         from friday.ui.web_panel import _build_panel_js_bundle
 
         bundle = _build_panel_js_bundle().decode("utf-8")
-        chk = subprocess.run([node, "--check"], input=bundle, text=True, capture_output=True)
+        chk = subprocess.run([node, "--check"], input=bundle, text=True, encoding="utf-8", capture_output=True, timeout=20)
         self.assertEqual(chk.returncode, 0, f"JS bundle syntax error: {chk.stderr}")
 
         panel_stub = SimpleNamespace(
@@ -336,7 +336,7 @@ eval(process.env.BUNDLE_JS);
 });
 """
         env = {**os.environ, "STATE_JSON": state_json, "BUNDLE_JS": bundle}
-        res = subprocess.run([node, "-e", node_harness], env=env, text=True, capture_output=True)
+        res = subprocess.run([node, "-e", node_harness], env=env, stdin=subprocess.DEVNULL, text=True, encoding="utf-8", capture_output=True, timeout=20)
         self.assertEqual(res.returncode, 0, f"Node harness failed:\nSTDOUT:{res.stdout}\nSTDERR:{res.stderr}")
         self.assertIn("HARNESS_OK", res.stdout)
 

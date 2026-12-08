@@ -100,8 +100,10 @@ class PackagingAndDepsTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, "-c", script],
             cwd=str(PROJECT_ROOT),
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             timeout=30,
         )
         self.assertEqual(

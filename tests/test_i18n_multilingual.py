@@ -263,7 +263,6 @@ class I18nMultilingualTest(TestCase):
             patch.object(ag_mod, "format_memories_for_prompt", return_value=""),
             patch.object(ag_mod, "format_routines_for_prompt", return_value=""),
             patch.object(ag_mod, "load_profile_md", return_value=""),
-            patch.object(gr_mod, "get_ui_language", return_value="ru"),
         ):
             ag = FridayAgent(api_key="", persist_history=False)
             ag._current_user_text = "How are you?"

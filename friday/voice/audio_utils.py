@@ -7,7 +7,6 @@ import collections
 import io
 import math
 import re
-import struct
 import threading
 import time
 from typing import Any
@@ -21,7 +20,7 @@ from friday.config import (
     get_mic_device,
     is_ui_sounds_enabled,
 )
-from friday.tools.win32_utils import to_windows_short_path
+from friday.tools.win32_utils import to_windows_short_path as to_windows_short_path
 
 SAMPLE_RATE = 16000
 BLOCK_SIZE = 1600  # 100 ms per chunk

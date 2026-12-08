@@ -700,7 +700,7 @@ class WebFormsAndProfileTest(unittest.TestCase):
                 bundle_js = r.read().decode("utf-8")
             self.assertIn("window.__FRIDAY_PANEL_READY__ = true", bundle_js)
             if shutil.which("node"):
-                chk = subprocess.run(["node", "--check"], input=bundle_js, text=True, capture_output=True)
+                chk = subprocess.run(["node", "--check"], input=bundle_js, text=True, encoding="utf-8", capture_output=True, timeout=20)
                 self.assertEqual(chk.returncode, 0, f"Bundled JS syntax error: {chk.stderr}")
                 boot_harness = (
                     "const stubEl = new Proxy({}, { get: (t, k) => {"
@@ -725,7 +725,7 @@ class WebFormsAndProfileTest(unittest.TestCase):
                     + bundle_js
                     + "\nif (!global.__FRIDAY_PANEL_READY__) process.exit(2);\n"
                 )
-                boot_res = subprocess.run(["node", "-"], input=boot_harness, text=True, encoding="utf-8", capture_output=True)
+                boot_res = subprocess.run(["node", "-"], input=boot_harness, text=True, encoding="utf-8", capture_output=True, timeout=20)
                 self.assertEqual(boot_res.returncode, 0, f"Bundled JS boot crash: {boot_res.stderr}")
 
             for ep in ("/api/state", "/api/feed?after=0"):

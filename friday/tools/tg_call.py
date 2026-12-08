@@ -555,10 +555,6 @@ def stop_tg_call_bridge() -> None:
     _TG_CALL.stop()
 
 
-def tg_call_reload() -> None:
-    _TG_CALL.reload()
-
-
 def tg_call_status() -> dict[str, Any]:
     return _TG_CALL.status()
 

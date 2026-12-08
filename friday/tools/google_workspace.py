@@ -9,11 +9,10 @@ import json
 import re
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
 
 from friday.config import DATA_DIR
 from friday.core.storage_utils import atomic_write_text, migrate_legacy_data_file
-from friday.network import apply_global_proxy, build_httplib2_http, build_requests_session, get_proxy_url, get_requests_proxies
+from friday.network import apply_global_proxy, build_httplib2_http, build_requests_session
 
 CREDENTIALS_PATH: Path = DATA_DIR / "credentials.json"
 TOKEN_PATH: Path = DATA_DIR / "token.json"
@@ -64,7 +63,6 @@ def _load_credentials() -> tuple[Any | None, str | None]:
 
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
-    import requests
 
     try:
         creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
